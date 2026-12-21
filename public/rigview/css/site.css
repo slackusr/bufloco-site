@@ -108,9 +108,10 @@ section{position:relative}
 .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.16s}.rise.d3{animation-delay:.24s}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hero-glow{position:absolute;inset:-8% -4%;background:radial-gradient(54% 56% at 50% 50%,rgba(11,51,36,.95),rgba(11,51,36,.5) 55%,transparent 78%);pointer-events:none}
-.hero-vid{position:relative;aspect-ratio:8/5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
-.hero-vid video{display:block;width:100%;height:100%;object-fit:contain}
-.hero-toggle{position:absolute;right:2%;bottom:2%;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#071713dc;border:1px solid #77e8ce60;color:#fff;cursor:pointer;padding:0;transition:background .2s}
+.hero-shadow{position:relative;filter:drop-shadow(0 12px 12px rgba(0,0,0,.33))}
+.hero-vid{position:relative;aspect-ratio:1500/1046;-webkit-mask:url("../assets/hero-silhouette.png") center/100% 100% no-repeat;mask:url("../assets/hero-silhouette.png") center/100% 100% no-repeat}
+.hero-vid video{display:block;width:100%;height:auto;aspect-ratio:1500/1046}
+.hero-toggle{position:absolute;right:2%;bottom:4%;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#071713dc;border:1px solid #77e8ce60;color:#fff;cursor:pointer;padding:0;transition:background .2s}
 .hero-toggle:hover{background:#125446}
 .hero-toggle:focus-visible{outline:3px solid #32d2be;outline-offset:2px}
 .hero-toggle svg{width:18px;height:18px;fill:currentColor}
