@@ -5,7 +5,8 @@
   var slot=document.getElementById('rigview-demo'), cfg=(window.RIGVIEW_CONFIG||{}).demo||{};
   if(!slot||!cfg.src) return; /* no component yet: placeholder stays */
   var note=document.getElementById('demo-note');
-  function ready(){slot.setAttribute('data-demo-state','ready');if(note)note.hidden=false;document.dispatchEvent(new CustomEvent('rigview:demo-ready'))}
+  var loaded=false;
+  function ready(){if(failed)return;loaded=true;slot.setAttribute('data-demo-state','ready');if(note)note.hidden=false;document.dispatchEvent(new CustomEvent('rigview:demo-ready'))}
   /* Same-origin only: inject the website theme and follow the content height. Silently skipped otherwise. */
   function themeAndSize(f){
     try{
@@ -17,7 +18,12 @@
       setTimeout(fit,50);setTimeout(fit,400);
     }catch(e){}
   }
+  /* Fallback: if the demo file cannot be fetched, or has not loaded after 12 s, keep the static preview, say so and link to the demo page. */
+  var failed=false;
+  function fail(){if(loaded||failed)return;failed=true;var f=slot.querySelector('iframe');if(f)f.remove();slot.setAttribute('data-demo-state','failed');var m=document.getElementById('demo-msg');if(m)m.textContent='The interactive demo could not load here. Reload the page, or open it on its own page.'}
+  function failSoon(){setTimeout(fail,12000);if(window.fetch&&cfg.mode!=='script')fetch(cfg.src,{cache:'no-store'}).then(function(r){if(!r.ok)fail()}).catch(fail)}
   function mount(){
+    failSoon();
     if(cfg.mode==='script'){
       var s=document.createElement('script');s.src=cfg.src;s.async=true;
       s.onload=function(){if(window.RigViewDemo&&window.RigViewDemo.mount){window.RigViewDemo.mount(slot,cfg.options||{});ready()}};
