@@ -7,5 +7,7 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS"
-  }
+  },
+  // Required by Cloudflare's branch preview builds (`npx wrangler preview`). Empty is fine.
+  "previews": {}
 }
