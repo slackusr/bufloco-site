@@ -13,15 +13,9 @@
   nav.addEventListener('click',function(e){if(e.target.closest('.nav-links a'))setMenu(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);tog.focus()}});
 
-  /* beta links: real TestFlight link when configured */
-  if(C.testflightUrl){
-    document.querySelectorAll('[data-beta-link]').forEach(function(a){a.href=C.testflightUrl;a.target='_blank';a.rel='noopener'});
-  }
-
   /* footer links: only those with a real URL */
   var fl=$('#foot-links'), links=C.footerLinks||{}, items=[['Support','support'],['Contact','contact'],['Privacy','privacy'],['Terms','terms']];
   items.forEach(function(i){var u=links[i[1]];if(u){var li=document.createElement('li'),a=document.createElement('a');a.textContent=i[0];a.href=u;li.appendChild(a);fl.appendChild(li)}});
-  var li=document.createElement('li'),a=document.createElement('a');a.textContent='Join the Beta';a.href=C.testflightUrl||'#beta';if(C.testflightUrl){a.target='_blank';a.rel='noopener'}li.appendChild(a);fl.appendChild(li);
   var yr=$('#yr'); if(yr) yr.textContent=new Date().getFullYear();
 
   /* hero video: silent loop, pause/play, reduced motion, offscreen pause */

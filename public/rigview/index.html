@@ -3,22 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>RigView: a live stage display for Kemper Profiler guitarists</title>
-<meta name="claude:search" content="Marketing landing page for RigView, an independent iOS app that turns an iPhone into a large stage display for a Kemper Profiler. Dark emerald and turquoise design with an animated pedalboard hero, hardware compatibility, a reserved interactive demo area, animated feature panels, a founder note, setup steps, a TestFlight beta signup with QR code and an FAQ.">
-<meta name="description" content="RigView turns your iPhone into a live stage display for your Kemper Profiler: active rig, effects, levels and tuner where you can actually see them. Now in beta on iOS.">
+<title>RigView | Live stage display for Kemper Profiler</title>
+<meta name="claude:search" content="Landing page for RigView, an independent iOS app that turns an iPhone into a live, read-only stage display for a Kemper Profiler. Hero loop, hardware compatibility, an interactive demo with sample data, feature panels, setup steps and an FAQ.">
+<meta name="description" content="See your active rig, effects, levels and tuner on your iPhone. Try the interactive RigView demo with sample rigs and a virtual foot controller.">
 <meta name="theme-color" content="#090E0C">
 <link rel="canonical" href="https://buflo.co/rigview/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="RigView: your rig, at a glance">
-<meta property="og:description" content="A live stage display for Kemper Profiler guitarists. Now in beta on iOS.">
+<meta property="og:title" content="RigView | Live stage display for Kemper Profiler">
+<meta property="og:description" content="See your active rig, effects, levels and tuner on your iPhone. Try the interactive RigView demo with sample rigs and a virtual foot controller.">
 <meta property="og:url" content="https://buflo.co/rigview/">
-<meta property="og:image" content="https://buflo.co/rigview/assets/og-image.jpg">
+<meta property="og:image" content="https://buflo.co/rigview/assets/rigview-social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RigView: your rig, at a glance. Live stage display for Kemper Profiler.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23090E0C'/%3E%3Cpath d='M9 24V8h8a5 5 0 0 1 0 10h-8m7 0 7 6' fill='none' stroke='%2335D3BF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-condensed-latin-800-normal.woff2" crossorigin>
+<meta name="twitter:title" content="RigView | Live stage display for Kemper Profiler">
+<meta name="twitter:description" content="See your active rig, effects, levels and tuner on your iPhone. Try the interactive RigView demo with sample rigs and a virtual foot controller.">
+<meta name="twitter:image" content="https://buflo.co/rigview/assets/rigview-social.png">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="assets/brand/RV-32.svg">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="image" href="assets/rigview-hero-poster.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"RigView","applicationCategory":"MusicApplication","operatingSystem":"iOS","description":"An independent iOS app that turns an iPhone into a live stage display for Kemper Profiler guitarists.","url":"https://buflo.co/rigview/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"RigView","applicationCategory":"MusicApplication","operatingSystem":"iOS","description":"An independent iOS app that turns an iPhone into a live, read-only stage display for Kemper Profiler users.","url":"https://buflo.co/rigview/"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,18 +34,13 @@
 <!-- ============ NAVIGATION ============ -->
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="RigView, back to top">
-      <span class="brand-mark" aria-hidden="true"><!-- RigView symbol goes here later --></span>
-      <span class="brand-word">RIGVIEW</span>
-      <span class="brand-sub">FOR KEMPER PROFILER</span>
-    </a>
+    <a class="brand" href="#top"><img src="assets/brand/RigView-primary.svg" width="551" height="106" alt="RigView"></a>
     <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span></button>
     <ul class="nav-links" id="nav-links">
       <li><a href="#features">Features</a></li>
-      <li><a href="#demo">Interactive Demo</a></li>
-      <li><a href="#how">How It Works</a></li>
+      <li><a href="#how">How it works</a></li>
       <li><a href="#faq">FAQ</a></li>
-      <li><a class="btn btn-primary btn-sm" href="#beta" data-beta-link>Join the Beta</a></li>
+      <li><a class="btn btn-primary btn-sm" href="#demo">Try the demo</a></li>
     </ul>
   </div>
 </header>
@@ -49,8 +52,7 @@
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-head">
-        <p class="eyebrow beta rise"><span class="led" aria-hidden="true"></span>Now in beta on iOS</p>
-        <!-- Previous headline kept for comparison: SEE YOUR WHOLE RIG FROM ACROSS THE STAGE. -->
+        <p class="eyebrow signal rise"><span class="led" aria-hidden="true"></span>Live stage display for iPhone</p>
         <h1 class="h1 rise d1" id="hero-h"><span>Your rig.</span><span class="l2">At a glance.</span></h1>
       </div>
       <div class="hero-media rise d2">
@@ -61,11 +63,10 @@
         <button class="hero-toggle" id="hero-toggle" type="button" aria-label="Play demo"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M4 2V16L16 9Z"/></svg></button>
       </div>
       <div class="hero-body rise d3">
-        <p class="lede">Know exactly what you're playing. RigView turns your iPhone into a live stage display for your Kemper Profiler, putting your active rig, effects, levels and tuner where you can actually see them.</p>
+        <p class="lede">See which rig is active, check your boost and tune between songs. RigView turns your iPhone into a live, read-only display for your Kemper Profiler.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#beta" data-beta-link>Join the Beta</a>
-          <!-- Points at the feature demos until the interactive demo component is integrated; then change to #demo -->
-          <a class="btn btn-ghost" href="#features"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M4 2V16L16 9Z"/></svg>Watch It in Action</a>
+          <a class="btn btn-primary" href="#demo">Try the interactive demo</a>
+          <a class="btn btn-ghost" href="#how">How it works</a>
         </div>
         <p class="cred"><span class="trim" aria-hidden="true"></span>Designed for live performance. Built by a guitarist.</p>
       </div>
@@ -112,7 +113,7 @@
     <div class="sec-head">
       <p class="eyebrow"><span class="led teal" aria-hidden="true"></span>Interactive demo</p>
       <h2 class="h2" id="demo-h">Try it yourself.</h2>
-      <p class="lede">Switch rigs. Engage effects. Activate the tuner. Experience how RigView responds to your playing in real time.</p>
+      <p class="lede">Select Crunch, tap Boost, then switch on the tuner. Watch the display follow each move.</p>
     </div>
     <!--
       MOUNT POINT for the standalone interactive component. See INTEGRATION.md.
@@ -122,14 +123,12 @@
     <p class="demo-hint"><span class="led teal" aria-hidden="true"></span>Rotate your phone to landscape for a larger display.</p>
     <div class="demo-slot" id="rigview-demo" data-component="rigview-interactive-demo" data-demo-state="placeholder">
       <div class="demo-ph">
-        <div class="demo-ghost">
-          <img src="assets/rigview-app-screen.webp" width="1400" height="646" alt="" loading="lazy">
-          <div class="tag"><span class="demo-tag"><span class="led teal" aria-hidden="true"></span>Interactive demo coming soon</span></div>
-        </div>
-        <p>A hands-on simulation of the RigView display is being finished. Check back soon.</p>
+        <div class="demo-ghost"><img src="assets/rigview-app-screen.webp" width="1400" height="646" alt="The RigView stage display showing the rig JR Clean+, effect blocks, volume, gain and the live tuner" loading="lazy"></div>
+        <p class="demo-ph-msg" id="demo-msg">Preview of the RigView display. The interactive demo is loading.</p>
+        <p class="demo-ph-alt"><a href="demo/rigview-sim.html">Open the demo on its own page</a></p>
       </div>
     </div>
-    <p class="demo-note" id="demo-note" hidden><strong>Demonstration only.</strong> This is a simulation with sample data. The virtual foot controller stands in for the switches on your Kemper: RigView only displays what the Profiler reports, and nothing here connects to or controls any hardware. Choose a rig with the numbered switches; Boost, Morph, Wah, Tuner and Signal (the simulated guitar input) toggle below.</p>
+    <p class="demo-note" id="demo-note"><strong>Sample data.</strong> The switches simulate your gear. RigView itself is read-only.</p>
   </div>
 </section>
 
@@ -209,7 +208,7 @@
         <img src="assets/pedalboard-live.webp" width="1600" height="1067" loading="lazy" alt="A Kemper Profiler Player and a PaintAudio MIDI footcontroller on a compact pedalboard, with an iPhone running RigView mounted above them">
       </figure>
       <div class="story-text">
-        <p class="eyebrow beta"><span class="led" aria-hidden="true"></span>The story</p>
+        <p class="eyebrow signal"><span class="led" aria-hidden="true"></span>The story</p>
         <h2 class="h2" id="story-h">Built on a pedalboard.<br>Tested on stage.</h2>
         <span class="trim" aria-hidden="true"></span>
         <!-- DRAFT COPY: quote and "tested on stage" wording need Matt's approval before publishing. -->
@@ -269,33 +268,6 @@
   </div>
 </section>
 
-<!-- ============ BETA SIGNUP ============ -->
-<section class="sec beta-sec" id="beta" aria-labelledby="beta-h">
-  <div class="wrap">
-    <div class="beta-grid">
-      <div class="beta-text">
-        <p class="eyebrow beta"><span class="led" aria-hidden="true"></span>iOS beta</p>
-        <h2 class="h2" id="beta-h">Help shape the next version of RigView.</h2>
-        <p class="lede">Join the iOS beta and help build a better stage display for Kemper guitarists.</p>
-        <a class="btn btn-primary" href="#beta" data-beta-link>Join the TestFlight Beta</a>
-        <p class="tf"><span class="led teal" aria-hidden="true"></span>Delivered through Apple TestFlight</p>
-        <ol class="next" aria-label="What happens after you join">
-          <li>Install Apple's TestFlight app if you don't already have it.</li>
-          <li>Accept the invitation and install RigView.</li>
-          <li>Play with it on your own rig and send feedback from TestFlight.</li>
-        </ol>
-      </div>
-      <div class="beta-vis">
-        <div class="beta-phone"><img src="assets/rigview-app-screen.webp" width="1400" height="646" loading="lazy" alt="The RigView stage screen on an iPhone in landscape, showing the rig JR Clean+, effect blocks, volume, gain and the live tuner"></div>
-        <div class="qr">
-          <div class="qr-code"><!--QR:start--><svg role="img" aria-label="QR code for the RigView beta invitation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29"><path stroke="#04100c" d="M0 0.5h7m5 0h1m2 0h2m1 0h1m3 0h7m-29 1h1m5 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m6 0h2m3 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-16 1h1m3 0h2m1 0h1m-20 1h1m2 0h1m1 0h1m1 0h1m1 0h3m2 0h1m1 0h1m1 0h3m1 0h2m1 0h1m-24 1h1m5 0h2m6 0h1m4 0h7m-28 1h2m2 0h5m2 0h1m2 0h1m1 0h2m1 0h2m4 0h1m1 0h1m-29 1h3m1 0h2m2 0h1m5 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h2m-27 1h1m1 0h3m3 0h2m2 0h1m1 0h2m1 0h1m3 0h1m1 0h1m2 0h1m-29 1h1m1 0h3m6 0h2m1 0h2m2 0h1m3 0h1m1 0h1m1 0h3m-28 1h1m1 0h2m1 0h1m1 0h2m1 0h1m5 0h2m3 0h1m1 0h1m3 0h1m-29 1h3m1 0h1m2 0h2m1 0h1m6 0h1m1 0h1m2 0h2m1 0h1m-24 1h1m1 0h1m1 0h2m1 0h1m2 0h1m2 0h1m1 0h1m1 0h3m5 0h2m-29 1h2m6 0h3m2 0h1m2 0h3m1 0h6m2 0h1m-24 1h4m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h3m2 0h1m-26 1h2m3 0h1m1 0h2m1 0h2m2 0h4m4 0h1m1 0h1m-28 1h3m3 0h4m1 0h5m1 0h2m1 0h6m1 0h2m-21 1h1m2 0h2m2 0h2m1 0h3m3 0h1m1 0h1m1 0h1m-29 1h7m2 0h2m4 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h2m-29 1h1m5 0h1m2 0h1m6 0h5m3 0h2m-26 1h1m1 0h3m1 0h1m1 0h1m5 0h1m3 0h7m2 0h2m-29 1h1m1 0h3m1 0h1m3 0h2m1 0h1m3 0h2m4 0h1m2 0h2m-28 1h1m1 0h3m1 0h1m3 0h3m2 0h2m1 0h4m3 0h4m-29 1h1m5 0h1m1 0h2m1 0h2m2 0h3m2 0h1m1 0h2m1 0h1m1 0h2m-29 1h7m2 0h1m1 0h1m1 0h1m3 0h1m1 0h4m1 0h1m2 0h1"/></svg><!--QR:end--></div>
-          <p><strong>Scan to join</strong>Point your iPhone camera at the code to open the beta invitation.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ FAQ ============ -->
 <section class="sec" id="faq" aria-labelledby="faq-h">
   <div class="wrap">
@@ -311,9 +283,22 @@
         <div class="acc-item"><h3 style="margin:0"><button class="acc-q" type="button" aria-expanded="false" aria-controls="a3" id="q3">Does RigView support landscape orientation?<span class="pm" aria-hidden="true"></span></button></h3><div class="acc-a" id="a3" role="region" aria-labelledby="q3"><div><p>Yes. The stage display is built for landscape, so it reads clearly from a phone mounted on your pedalboard.</p></div></div></div>
         <div class="acc-item"><h3 style="margin:0"><button class="acc-q" type="button" aria-expanded="false" aria-controls="a4" id="q4">Which iPhones and iPads are supported?<span class="pm" aria-hidden="true"></span></button></h3><div class="acc-a" id="a4" role="region" aria-labelledby="q4"><div><p>RigView is an iOS app, shown here on iPhone. A full list of supported devices will be published before release.</p></div></div></div>
         <div class="acc-item"><h3 style="margin:0"><button class="acc-q" type="button" aria-expanded="false" aria-controls="a5" id="q5">How much will RigView cost?<span class="pm" aria-hidden="true"></span></button></h3><div class="acc-a" id="a5" role="region" aria-labelledby="q5"><div><p>Pricing hasn't been announced yet.</p></div></div></div>
-        <div class="acc-item"><h3 style="margin:0"><button class="acc-q" type="button" aria-expanded="false" aria-controls="a6" id="q6">When will RigView be available in the App Store?<span class="pm" aria-hidden="true"></span></button></h3><div class="acc-a" id="a6" role="region" aria-labelledby="q6"><div><p>RigView is in beta on TestFlight. A release date hasn't been announced.</p></div></div></div>
+        <div class="acc-item"><h3 style="margin:0"><button class="acc-q" type="button" aria-expanded="false" aria-controls="a6" id="q6">When will RigView be available?<span class="pm" aria-hidden="true"></span></button></h3><div class="acc-a" id="a6" role="region" aria-labelledby="q6"><div><p>A public release hasn't been announced. In the meantime, you can try the interactive demo above.</p></div></div></div>
         <div class="acc-item"><h3 style="margin:0"><button class="acc-q" type="button" aria-expanded="false" aria-controls="a7" id="q7">Is RigView affiliated with Kemper?<span class="pm" aria-hidden="true"></span></button></h3><div class="acc-a" id="a7" role="region" aria-labelledby="q7"><div><p>No. RigView is an independent app for Kemper Profiler guitarists and is not affiliated with or endorsed by Kemper GmbH.</p></div></div></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="sec ready" id="ready" aria-labelledby="ready-h">
+  <div class="wrap">
+    <div class="ready-box">
+      <div>
+        <h2 class="h2" id="ready-h">Ready for the solo?</h2>
+        <p class="lede">Switch rigs and engage Boost in the demo. See exactly what you'd check before the first note.</p>
+      </div>
+      <a class="btn btn-primary" href="#demo">Try the demo</a>
     </div>
   </div>
 </section>
@@ -325,8 +310,8 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <span class="brand-word">RIGVIEW</span>
-        <p>RigView is an independent application and is not affiliated with or endorsed by Kemper GmbH. Kemper and Profiler trademarks belong to their respective owners.</p>
+        <img class="foot-logo" src="assets/brand/RigView-primary.svg" width="551" height="106" alt="RigView" loading="lazy">
+        <p>RigView is an independent app for Kemper Profiler users. It is not affiliated with or endorsed by Kemper.</p>
       </div>
       <ul id="foot-links"><!-- filled by js/site.js from js/config.js --></ul>
     </div>

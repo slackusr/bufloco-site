@@ -14,6 +14,6 @@ No build step. Deployed as a Cloudflare Worker with static assets (`wrangler.jso
 
 Landing page for the RigView iOS app, served at buflo.co/rigview/ (buflo.co/RigView redirects via the Worker). Plain HTML/CSS/JS, self-hosted fonts, no build step.
 
-- Settings (TestFlight link, footer links, demo component) live in `public/rigview/js/config.js`.
+- Settings (footer links, demo component) live in `public/rigview/js/config.js`.
 - Interactive demo: `public/rigview/demo/rigview-sim.html` (standalone simulator, replace the file to update) plus `demo/rigview-demo-theme.css` (website styling injected into it).
-- After setting `testflightUrl` in `config.js`, regenerate the QR code: `pip install segno && python3 tools/rigview_make_qr.py <TestFlight URL>`.
+- Brand assets (logo, icons, social image) are in `public/rigview/assets/brand/` and `assets/`. Headlines use Anton; body Barlow; labels Barlow Condensed. The page has no public beta or signup content by design.
