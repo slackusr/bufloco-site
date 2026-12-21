@@ -9,3 +9,11 @@ Static site for buflo.co, deployed as the Cloudflare Worker `bufloco-site` (stat
 `src/worker.js` only runs for requests that don't match a file; it redirects mixed-case paths to lowercase (buflo.co/90s-Scream → /90s-scream).
 
 No build step. Deployed as a Cloudflare Worker with static assets (`wrangler.jsonc` points at `./public`). Cloudflare runs `npx wrangler deploy` on every push to `main`.
+
+## RigView landing page (`public/rigview/`)
+
+Landing page for the RigView iOS app, served at buflo.co/rigview/ (buflo.co/RigView redirects via the Worker). Plain HTML/CSS/JS, self-hosted fonts, no build step.
+
+- Settings (TestFlight link, footer links, demo component) live in `public/rigview/js/config.js`.
+- Interactive demo: `public/rigview/demo/rigview-sim.html` (standalone simulator, replace the file to update) plus `demo/rigview-demo-theme.css` (website styling injected into it).
+- After setting `testflightUrl` in `config.js`, regenerate the QR code: `pip install segno && python3 tools/rigview_make_qr.py <TestFlight URL>`.
