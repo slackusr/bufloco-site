@@ -115,17 +115,12 @@ section{position:relative}
 .hero-shadow{position:relative;filter:drop-shadow(0 12px 12px rgba(0,0,0,.33))}
 .hero-vid{position:relative;aspect-ratio:1500/1046;-webkit-mask:url("../assets/hero-silhouette.png") center/100% 100% no-repeat;mask:url("../assets/hero-silhouette.png") center/100% 100% no-repeat}
 .hero-vid video{display:block;width:100%;height:auto;aspect-ratio:1500/1046}
-.hero-toggle{position:absolute;right:2%;bottom:4%;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#071713dc;border:1px solid #77e8ce60;color:#fff;cursor:pointer;padding:0;transition:background .2s}
-.hero-toggle:hover{background:#125446}
-.hero-toggle:focus-visible{outline:3px solid #32d2be;outline-offset:2px}
-.hero-toggle svg{width:18px;height:18px;fill:currentColor}
 @media (max-width:960px){
   .hero{padding-top:calc(var(--nav-h) + 20px)}
   .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "media" "body";min-height:0;row-gap:0}
   .hero-head{padding-bottom:0;gap:18px}
   .hero-media{margin:calc(-5vw) calc(var(--gutter) * -1) 10px}
-  .hero-toggle{right:calc(var(--gutter) + 2%);bottom:3%}
-}
+  }
 
 /* ---------- compatibility ---------- */
 .compat{background:var(--bg2);border-block:1px solid var(--line)}
