@@ -1,0 +1,36 @@
+/* Mounts the separately built interactive demo into #rigview-demo.
+   Configure in js/config.js -> demo. Nothing here simulates RigView itself. See INTEGRATION.md. */
+(function(){
+  'use strict';
+  var slot=document.getElementById('rigview-demo'), cfg=(window.RIGVIEW_CONFIG||{}).demo||{};
+  if(!slot||!cfg.src) return; /* no component yet: placeholder stays */
+  var note=document.getElementById('demo-note');
+  function ready(){slot.setAttribute('data-demo-state','ready');if(note)note.hidden=false;document.dispatchEvent(new CustomEvent('rigview:demo-ready'))}
+  /* Same-origin only: inject the website theme and follow the content height. Silently skipped otherwise. */
+  function themeAndSize(f){
+    try{
+      var d=f.contentDocument;if(!d||!d.documentElement)return;
+      if(cfg.theme){var l=d.createElement('link');l.rel='stylesheet';l.href=new URL(cfg.theme,location.href).href;d.head.appendChild(l)}
+      var fit=function(){var el=d.querySelector('main')||d.body,h=Math.ceil(el.getBoundingClientRect().height);if(h>200)f.style.height=h+'px'};
+      f.contentWindow.addEventListener('resize',fit);
+      if('ResizeObserver' in window){var ro=new ResizeObserver(fit);ro.observe(d.querySelector('main')||d.body)}
+      setTimeout(fit,50);setTimeout(fit,400);
+    }catch(e){}
+  }
+  function mount(){
+    if(cfg.mode==='script'){
+      var s=document.createElement('script');s.src=cfg.src;s.async=true;
+      s.onload=function(){if(window.RigViewDemo&&window.RigViewDemo.mount){window.RigViewDemo.mount(slot,cfg.options||{});ready()}};
+      document.body.appendChild(s);
+    } else {
+      var f=document.createElement('iframe');f.src=cfg.src;f.title=cfg.title||'RigView interactive demo';f.loading='lazy';
+      f.allow='fullscreen';f.setAttribute('referrerpolicy','no-referrer');
+      f.addEventListener('load',function(){themeAndSize(f);ready()});slot.appendChild(f);
+      window.addEventListener('message',function(e){
+        if(e.source!==f.contentWindow||!e.data||e.data.type!=='rigview-demo:height')return;
+        var h=Number(e.data.height);if(h>200&&h<2400)f.style.height=h+'px';
+      });
+    }
+  }
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();mount()}},{rootMargin:'400px'});io.observe(slot)}else mount();
+})();

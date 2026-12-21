@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RigView: a live stage display for Kemper Profiler guitarists</title>
+<meta name="claude:search" content="Marketing landing page for RigView, an independent iOS app that turns an iPhone into a large stage display for a Kemper Profiler. Dark emerald and turquoise design with an animated pedalboard hero, hardware compatibility, a reserved interactive demo area, animated feature panels, a founder note, setup steps, a TestFlight beta signup with QR code and an FAQ.">
+<meta name="description" content="RigView turns your iPhone into a live stage display for your Kemper Profiler: active rig, effects, levels and tuner where you can actually see them. Now in beta on iOS.">
+<meta name="theme-color" content="#090E0C">
+<link rel="canonical" href="https://buflo.co/rigview/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RigView: your rig, at a glance">
+<meta property="og:description" content="A live stage display for Kemper Profiler guitarists. Now in beta on iOS.">
+<meta property="og:url" content="https://buflo.co/rigview/">
+<meta property="og:image" content="https://buflo.co/rigview/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23090E0C'/%3E%3Cpath d='M9 24V8h8a5 5 0 0 1 0 10h-8m7 0 7 6' fill='none' stroke='%2335D3BF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-condensed-latin-800-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/rigview-hero-poster.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"RigView","applicationCategory":"MusicApplication","operatingSystem":"iOS","description":"An independent iOS app that turns an iPhone into a live stage display for Kemper Profiler guitarists.","url":"https://buflo.co/rigview/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAVIGATION ============ -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="RigView, back to top">
+      <span class="brand-mark" aria-hidden="true"><!-- RigView symbol goes here later --></span>
+      <span class="brand-word">RIGVIEW</span>
+      <span class="brand-sub">FOR KEMPER PROFILER</span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#demo">Interactive Demo</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a class="btn btn-primary btn-sm" href="#beta" data-beta-link>Join the Beta</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-head">
+        <p class="eyebrow beta rise"><span class="led" aria-hidden="true"></span>Now in beta on iOS</p>
+        <!-- Previous headline kept for comparison: SEE YOUR WHOLE RIG FROM ACROSS THE STAGE. -->
+        <h1 class="h1 rise d1" id="hero-h"><span>Your rig.</span><span class="l2">At a glance.</span></h1>
+      </div>
+      <div class="hero-media rise d2">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-vid">
+          <video id="hero-video" muted loop playsinline preload="none" width="1600" height="1000" poster="assets/rigview-hero-poster.webp" src="assets/rigview-hero.mp4" aria-label="RigView on an iPhone above a Kemper Profiler Player, showing LP Crunch, live tuning, effects and signal levels"></video>
+        </div>
+        <button class="hero-toggle" id="hero-toggle" type="button" aria-label="Play demo"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M4 2V16L16 9Z"/></svg></button>
+      </div>
+      <div class="hero-body rise d3">
+        <p class="lede">Know exactly what you're playing. RigView turns your iPhone into a live stage display for your Kemper Profiler, putting your active rig, effects, levels and tuner where you can actually see them.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#beta" data-beta-link>Join the Beta</a>
+          <!-- Points at the feature demos until the interactive demo component is integrated; then change to #demo -->
+          <a class="btn btn-ghost" href="#features"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M4 2V16L16 9Z"/></svg>Watch It in Action</a>
+        </div>
+        <p class="cred"><span class="trim" aria-hidden="true"></span>Designed for live performance. Built by a guitarist.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HARDWARE COMPATIBILITY ============ -->
+<section class="compat" id="compat" aria-labelledby="compat-h">
+  <div class="wrap">
+    <div class="compat-top">
+      <h2 class="label" id="compat-h">Hardware compatibility</h2>
+      <p class="label" style="letter-spacing:.12em">Listed as tested only where it has been verified</p>
+    </div>
+    <!-- Status per model. To change a status: set the class "ok" on the li, switch the LED class, and edit the text. -->
+    <ul class="compat-grid">
+      <li class="model ok">
+        <svg aria-hidden="true" viewBox="0 0 64 40"><rect x="6" y="6" width="52" height="28" rx="3"/><rect x="12" y="11" width="22" height="8" rx="1"/><circle cx="46" cy="14" r="3.5"/><circle cx="16" cy="27" r="3"/><circle cx="32" cy="27" r="3"/><circle cx="48" cy="27" r="3"/></svg>
+        <span class="model-name">Profiler Player</span>
+        <span class="status"><span class="led teal" aria-hidden="true"></span>Tested</span>
+      </li>
+      <li class="model">
+        <svg aria-hidden="true" viewBox="0 0 64 40"><rect x="4" y="3" width="56" height="34" rx="3"/><rect x="18" y="8" width="28" height="9" rx="1"/><circle cx="12" cy="12" r="3"/><circle cx="52" cy="12" r="3"/><circle cx="16" cy="29" r="3.5"/><circle cx="32" cy="29" r="3.5"/><circle cx="48" cy="29" r="3.5"/></svg>
+        <span class="model-name">Profiler Stage</span>
+        <span class="status"><span class="led dim" aria-hidden="true"></span>Not yet verified</span>
+      </li>
+      <li class="model">
+        <svg aria-hidden="true" viewBox="0 0 64 40"><rect x="4" y="12" width="56" height="24" rx="2"/><path d="M22 12V7h20v5"/><rect x="10" y="18" width="20" height="8" rx="1"/><circle cx="40" cy="22" r="3"/><circle cx="50" cy="22" r="3"/></svg>
+        <span class="model-name">Profiler Head</span>
+        <span class="status"><span class="led dim" aria-hidden="true"></span>Not yet verified</span>
+      </li>
+      <li class="model">
+        <svg aria-hidden="true" viewBox="0 0 64 40"><rect x="8" y="12" width="48" height="16" rx="1"/><path d="M8 16H2M8 24H2M56 16h6M56 24h6"/><rect x="13" y="16" width="16" height="8" rx="1"/><circle cx="40" cy="20" r="2.5"/><circle cx="48" cy="20" r="2.5"/></svg>
+        <span class="model-name">Profiler Rack</span>
+        <span class="status"><span class="led dim" aria-hidden="true"></span>Not yet verified</span>
+      </li>
+    </ul>
+    <p class="compat-note">Pictograms are simplified. RigView is an independent app and is not affiliated with or endorsed by Kemper.</p>
+  </div>
+</section>
+
+<!-- ============ INTERACTIVE DEMO (component supplied separately) ============ -->
+<section class="sec demo" id="demo" aria-labelledby="demo-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span class="led teal" aria-hidden="true"></span>Interactive demo</p>
+      <h2 class="h2" id="demo-h">Try it yourself.</h2>
+      <p class="lede">Switch rigs. Engage effects. Activate the tuner. Experience how RigView responds to your playing in real time.</p>
+    </div>
+    <!--
+      MOUNT POINT for the standalone interactive component. See INTEGRATION.md.
+      js/demo-mount.js loads the component (script or iframe, set in js/config.js) and calls
+      RigViewDemo.mount(thisElement, options). The placeholder below is hidden once it mounts.
+    -->
+    <p class="demo-hint"><span class="led teal" aria-hidden="true"></span>Rotate your phone to landscape for a larger display.</p>
+    <div class="demo-slot" id="rigview-demo" data-component="rigview-interactive-demo" data-demo-state="placeholder">
+      <div class="demo-ph">
+        <div class="demo-ghost">
+          <img src="assets/rigview-app-screen.webp" width="1400" height="646" alt="" loading="lazy">
+          <div class="tag"><span class="demo-tag"><span class="led teal" aria-hidden="true"></span>Interactive demo coming soon</span></div>
+        </div>
+        <p>A hands-on simulation of the RigView display is being finished. Check back soon.</p>
+      </div>
+    </div>
+    <p class="demo-note" id="demo-note" hidden><strong>Demonstration only.</strong> This is a simulation with sample data. The virtual foot controller stands in for the switches on your Kemper: RigView only displays what the Profiler reports, and nothing here connects to or controls any hardware. Choose a rig with the numbered switches; Boost, Morph, Wah, Tuner and Signal (the simulated guitar input) toggle below.</p>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="sec" id="features" aria-labelledby="feat-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span class="led teal" aria-hidden="true"></span>What RigView shows</p>
+      <h2 class="h2" id="feat-h">Everything you need.<br>One glance.</h2>
+    </div>
+    <div class="feat-grid">
+
+      <article class="fp big1">
+        <div class="well"><div class="scaler" data-scene="rig" data-w="700" data-h="300" role="img" aria-label="The rig name shown huge, changing between LP Clean, LP Clean+, LP Crunch, LP Crunch+ and LP Lead"></div></div>
+        <div class="fp-text">
+          <p class="label"><span class="led" aria-hidden="true"></span>Know your sound</p>
+          <h3 class="h3">The active rig, huge.</h3>
+          <p>Rig name and slot number, readable from across the stage.</p>
+        </div>
+      </article>
+
+      <article class="fp big2">
+        <div class="well"><div class="scaler" data-scene="fx" data-w="560" data-h="300" role="img" aria-label="Effect blocks lighting up and switching off as the rig changes"></div></div>
+        <div class="fp-text">
+          <p class="label"><span class="led" aria-hidden="true"></span>See what's active</p>
+          <h3 class="h3">Every effect, lit or dark.</h3>
+          <p>Active effect blocks light up, so you can check your tone without bending down.</p>
+        </div>
+      </article>
+
+      <article class="fp">
+        <div class="well"><div class="scaler" data-scene="tuner" data-w="360" data-h="240" role="img" aria-label="The live tuner moving from flat toward in tune"></div></div>
+        <div class="fp-text">
+          <p class="label"><span class="led" aria-hidden="true"></span>Stay in tune</p>
+          <h3 class="h3">Live tuner.</h3>
+          <p>Arrows show flat or sharp until the diamond turns green.</p>
+        </div>
+      </article>
+
+      <article class="fp">
+        <div class="well"><div class="scaler" data-scene="levels" data-w="360" data-h="240" role="img" aria-label="Volume, gain and animated signal meters"></div></div>
+        <div class="fp-text">
+          <p class="label"><span class="led" aria-hidden="true"></span>Check your levels</p>
+          <h3 class="h3">Volume, gain, signal.</h3>
+          <p>Level meters and numbers that stay in view while you play.</p>
+        </div>
+      </article>
+
+      <article class="fp">
+        <div class="well"><div class="scaler" data-scene="boost" data-w="360" data-h="240" role="img" aria-label="Boost and morph indicators switching on and off"></div></div>
+        <div class="fp-text">
+          <p class="label"><span class="led" aria-hidden="true"></span>Confirm your boost</p>
+          <h3 class="h3">Boost and morph flags.</h3>
+          <p>Red indicators appear the moment boost or morph is on.</p>
+        </div>
+      </article>
+
+      <article class="fp">
+        <div class="well"><div class="scaler" data-scene="bank" data-w="520" data-h="150" role="img" aria-label="The active selection moving across five rig slots"></div></div>
+        <div class="fp-text">
+          <p class="label"><span class="led" aria-hidden="true"></span>Navigate your bank</p>
+          <h3 class="h3">Five slots, one lit.</h3>
+          <p>See all five rigs in the bank with the active one highlighted.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOUNDER STORY ============ -->
+<section class="sec story" id="story" aria-labelledby="story-h">
+  <div class="wrap">
+    <div class="story-grid">
+      <!--
+        PHOTO: swap this image for a real photo of Matt performing or using the pedalboard.
+        Replace assets/pedalboard-photo.webp (or point src at a new file, e.g. assets/founder-live.jpg).
+        Keep the alt text accurate to the new photo. Landscape, roughly 7:5 works best.
+      -->
+      <figure class="story-photo">
+        <img src="assets/pedalboard-photo.webp" width="2438" height="1512" loading="lazy" alt="A Kemper Profiler Player and a MIDI footcontroller on a small pedalboard, with an iPhone running RigView in a mount above them">
+      </figure>
+      <div class="story-text">
+        <p class="eyebrow beta"><span class="led" aria-hidden="true"></span>The story</p>
+        <h2 class="h2" id="story-h">Built on a pedalboard.<br>Tested on stage.</h2>
+        <span class="trim" aria-hidden="true"></span>
+        <!-- DRAFT COPY: quote and "tested on stage" wording need Matt's approval before publishing. -->
+        <blockquote class="quote">
+          <p>I love my Kemper Player. But when you're halfway through a song, standing over a pedalboard, trying to remember which rig is active or whether you've engaged your boost, a few LEDs can only tell you so much.</p>
+          <p>I built RigView because I wanted to glance down, know exactly what was happening, and get back to playing.</p>
+          <cite>Matt, Creator of RigView</cite>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="sec" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span class="led teal" aria-hidden="true"></span>Setup</p>
+      <h2 class="h2" id="how-h">From pedalboard to phone.</h2>
+    </div>
+    <div class="flow">
+      <div class="flow-line" aria-hidden="true"><span class="flow-dot"></span></div>
+      <div class="stp">
+        <div class="ic"><svg aria-hidden="true" viewBox="0 0 48 48"><rect x="6" y="12" width="36" height="24" rx="3"/><circle cx="15" cy="28" r="3"/><circle cx="24" cy="28" r="3"/><circle cx="33" cy="28" r="3"/><path d="M17 8a10 10 0 0 1 14 0M20 5a15 15 0 0 1 8 0" /></svg></div>
+        <p class="eyebrow"><span class="led teal" aria-hidden="true"></span>01 · Connect</p>
+        <h3 class="h3">Join your Profiler's network.</h3>
+      </div>
+      <div class="stp">
+        <div class="ic"><svg aria-hidden="true" viewBox="0 0 48 48"><rect x="4" y="13" width="40" height="22" rx="5"/><path d="M40 21v6"/><path d="M12 20h12M12 28h8"/></svg></div>
+        <p class="eyebrow"><span class="led teal" aria-hidden="true"></span>02 · Launch</p>
+        <h3 class="h3">Open RigView and connect.</h3>
+      </div>
+      <div class="stp">
+        <div class="ic"><svg aria-hidden="true" viewBox="0 0 48 48"><rect x="4" y="9" width="40" height="30" rx="3"/><rect x="9" y="14" width="12" height="14" rx="1.5"/><path d="M26 16h12M26 22h12M9 33h30"/></svg></div>
+        <p class="eyebrow"><span class="led teal" aria-hidden="true"></span>03 · Play</p>
+        <h3 class="h3">Your display follows your performance.</h3>
+      </div>
+    </div>
+    <!-- Connection notes per model. Only add or change instructions once a model has been verified. -->
+    <div class="models">
+      <div class="mc ok">
+        <p class="label"><span class="led teal" aria-hidden="true"></span>Tested</p>
+        <h3 class="h3">Profiler Player</h3>
+        <p>Join the Profiler's network on your iPhone, then open RigView.</p>
+      </div>
+      <div class="mc">
+        <p class="label"><span class="led dim" aria-hidden="true"></span>Not yet verified</p>
+        <h3 class="h3">Profiler Stage</h3>
+        <p>Connection steps will be added once this model has been tested.</p>
+      </div>
+      <div class="mc">
+        <p class="label"><span class="led dim" aria-hidden="true"></span>Not yet verified</p>
+        <h3 class="h3">Classic Head and Rack</h3>
+        <p>These models may need an Ethernet connection to a wireless router. Steps will be added once verified.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BETA SIGNUP ============ -->
+<section class="sec beta-sec" id="beta" aria-labelledby="beta-h">
+  <div class="wrap">
+    <div class="beta-grid">
+      <div class="beta-text">
+        <p class="eyebrow beta"><span class="led" aria-hidden="true"></span>iOS beta</p>
+        <h2 class="h2" id="beta-h">Help shape the next version of RigView.</h2>
+        <p class="lede">Join the iOS beta and help build a better stage display for Kemper guitarists.</p>
+        <a class="btn btn-primary" href="#beta" data-beta-link>Join the TestFlight Beta</a>
+        <p class="tf"><span class="led teal" aria-hidden="true"></span>Delivered through Apple TestFlight</p>
+        <ol class="next" aria-label="What happens after you join">
+          <li>Install Apple's TestFlight app if you don't already have it.</li>
+          <li>Accept the invitation and install RigView.</li>
+          <li>Play with it on your own rig and send feedback from TestFlight.</li>
+        </ol>
+      </div>
+      <div class="beta-vis">
+        <div class="beta-phone"><img src="assets/rigview-app-screen.webp" width="1400" height="646" loading="lazy" alt="The RigView stage screen on an iPhone in landscape, showing the rig JR Clean+, effect blocks, volume, gain and the live tuner"></div>
+        <div class="qr">
+          <div class="qr-code"><!--QR:start--><svg role="img" aria-label="QR code for the RigView beta invitation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29"><path stroke="#04100c" d="M0 0.5h7m5 0h1m2 0h2m1 0h1m3 0h7m-29 1h1m5 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m6 0h2m3 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-16 1h1m3 0h2m1 0h1m-20 1h1m2 0h1m1 0h1m1 0h1m1 0h3m2 0h1m1 0h1m1 0h3m1 0h2m1 0h1m-24 1h1m5 0h2m6 0h1m4 0h7m-28 1h2m2 0h5m2 0h1m2 0h1m1 0h2m1 0h2m4 0h1m1 0h1m-29 1h3m1 0h2m2 0h1m5 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h2m-27 1h1m1 0h3m3 0h2m2 0h1m1 0h2m1 0h1m3 0h1m1 0h1m2 0h1m-29 1h1m1 0h3m6 0h2m1 0h2m2 0h1m3 0h1m1 0h1m1 0h3m-28 1h1m1 0h2m1 0h1m1 0h2m1 0h1m5 0h2m3 0h1m1 0h1m3 0h1m-29 1h3m1 0h1m2 0h2m1 0h1m6 0h1m1 0h1m2 0h2m1 0h1m-24 1h1m1 0h1m1 0h2m1 0h1m2 0h1m2 0h1m1 0h1m1 0h3m5 0h2m-29 1h2m6 0h3m2 0h1m2 0h3m1 0h6m2 0h1m-24 1h4m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h3m2 0h1m-26 1h2m3 0h1m1 0h2m1 0h2m2 0h4m4 0h1m1 0h1m-28 1h3m3 0h4m1 0h5m1 0h2m1 0h6m1 0h2m-21 1h1m2 0h2m2 0h2m1 0h3m3 0h1m1 0h1m1 0h1m-29 1h7m2 0h2m4 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h2m-29 1h1m5 0h1m2 0h1m6 0h5m3 0h2m-26 1h1m1 0h3m1 0h1m1 0h1m5 0h1m3 0h7m2 0h2m-29 1h1m1 0h3m1 0h1m3 0h2m1 0h1m3 0h2m4 0h1m2 0h2m-28 1h1m1 0h3m1 0h1m3 0h3m2 0h2m1 0h4m3 0h4m-29 1h1m5 0h1m1 0h2m1 0h2m2 0h3m2 0h1m1 0h2m1 0h1m1 0h2m-29 1h7m2 0h1m1 0h1m1 0h1m3 0h1m1 0h4m1 0h1m2 0h1"/></svg><!--QR:end--></div>
+          <p><strong>Scan to join</strong>Point your iPhone camera at the code to open the beta invitation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="faq-grid">
+      <div class="sec-head" style="align-content:start;margin:0">
+        <p class="eyebrow"><span class="led teal" aria-hidden="true"></span>FAQ</p>
+        <h2 class="h2" id="faq-h">Questions.</h2>
+      </div>
+      <!-- Questions that cannot be answered yet are listed in README-REVIEW.md and are intentionally not shown. -->
+      <div class="acc" id="acc">
+        <div class="acc-item"><h3 style="margin:0"><button class="acc-q" type="button" aria-expanded="false" aria-controls="a1" id="q1">Which Kemper Profilers are supported?<span class="pm" aria-hidden="true"></span></button></h3><div class="acc-a" id="a1" role="region" aria-labelledby="q1"><div><p>RigView has been tested with the Profiler Player. The Stage, Head and Rack are being verified, and the compatibility list above shows exactly what has been tested.</p></div></div></div>
+        <div class="acc-item"><h3 style="margin:0"><button class="acc-q" type="button" aria-expanded="false" aria-controls="a2" id="q2">Will RigView change my Kemper sounds or settings?<span class="pm" aria-hidden="true"></span></button></h3><div class="acc-a" id="a2" role="region" aria-labelledby="q2"><div><p>RigView is designed as a display. It shows your active rig, effects and levels, and the app labels itself read-only.</p></div></div></div>
+        <div class="acc-item"><h3 style="margin:0"><button class="acc-q" type="button" aria-expanded="false" aria-controls="a3" id="q3">Does RigView support landscape orientation?<span class="pm" aria-hidden="true"></span></button></h3><div class="acc-a" id="a3" role="region" aria-labelledby="q3"><div><p>Yes. The stage display is built for landscape, so it reads clearly from a phone mounted on your pedalboard.</p></div></div></div>
+        <div class="acc-item"><h3 style="margin:0"><button class="acc-q" type="button" aria-expanded="false" aria-controls="a4" id="q4">Which iPhones and iPads are supported?<span class="pm" aria-hidden="true"></span></button></h3><div class="acc-a" id="a4" role="region" aria-labelledby="q4"><div><p>RigView is an iOS app, shown here on iPhone. A full list of supported devices will be published before release.</p></div></div></div>
+        <div class="acc-item"><h3 style="margin:0"><button class="acc-q" type="button" aria-expanded="false" aria-controls="a5" id="q5">How much will RigView cost?<span class="pm" aria-hidden="true"></span></button></h3><div class="acc-a" id="a5" role="region" aria-labelledby="q5"><div><p>Pricing hasn't been announced yet.</p></div></div></div>
+        <div class="acc-item"><h3 style="margin:0"><button class="acc-q" type="button" aria-expanded="false" aria-controls="a6" id="q6">When will RigView be available in the App Store?<span class="pm" aria-hidden="true"></span></button></h3><div class="acc-a" id="a6" role="region" aria-labelledby="q6"><div><p>RigView is in beta on TestFlight. A release date hasn't been announced.</p></div></div></div>
+        <div class="acc-item"><h3 style="margin:0"><button class="acc-q" type="button" aria-expanded="false" aria-controls="a7" id="q7">Is RigView affiliated with Kemper?<span class="pm" aria-hidden="true"></span></button></h3><div class="acc-a" id="a7" role="region" aria-labelledby="q7"><div><p>No. RigView is an independent app for Kemper Profiler guitarists and is not affiliated with or endorsed by Kemper GmbH.</p></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="brand-word">RIGVIEW</span>
+        <p>RigView is an independent application and is not affiliated with or endorsed by Kemper GmbH. Kemper and Profiler trademarks belong to their respective owners.</p>
+      </div>
+      <ul id="foot-links"><!-- filled by js/site.js from js/config.js --></ul>
+    </div>
+    <div class="foot-base">
+      <span>&copy; <span id="yr">2026</span> RigView</span>
+      <span>A <a href="https://buflo.co" rel="noopener">Buflo.co</a> project</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/site.js" defer></script>
+<script src="js/features.js" defer></script>
+<script src="js/demo-mount.js" defer></script>
+</body>
+</html>
