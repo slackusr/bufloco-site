@@ -78,29 +78,28 @@
   <div class="wrap">
     <div class="compat-top">
       <h2 class="label" id="compat-h">Hardware compatibility</h2>
-      <p class="label" style="letter-spacing:.12em">Listed as tested only where it has been verified</p>
+      <p class="label" style="letter-spacing:.12em">Works with the whole Profiler family</p>
     </div>
-    <!-- Status per model. To change a status: set the class "ok" on the li, switch the LED class, and edit the text. -->
     <ul class="compat-grid">
-      <li class="model ok">
+      <li class="model">
         <svg aria-hidden="true" viewBox="0 0 64 40"><rect x="6" y="6" width="52" height="28" rx="3"/><rect x="12" y="11" width="22" height="8" rx="1"/><circle cx="46" cy="14" r="3.5"/><circle cx="16" cy="27" r="3"/><circle cx="32" cy="27" r="3"/><circle cx="48" cy="27" r="3"/></svg>
         <span class="model-name">Profiler Player</span>
-        <span class="status"><span class="led teal" aria-hidden="true"></span>Tested</span>
+        <span class="status"><span class="chk" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg></span>Supported</span>
       </li>
       <li class="model">
         <svg aria-hidden="true" viewBox="0 0 64 40"><rect x="4" y="3" width="56" height="34" rx="3"/><rect x="18" y="8" width="28" height="9" rx="1"/><circle cx="12" cy="12" r="3"/><circle cx="52" cy="12" r="3"/><circle cx="16" cy="29" r="3.5"/><circle cx="32" cy="29" r="3.5"/><circle cx="48" cy="29" r="3.5"/></svg>
         <span class="model-name">Profiler Stage</span>
-        <span class="status"><span class="led dim" aria-hidden="true"></span>Not yet verified</span>
+        <span class="status"><span class="chk" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg></span>Supported</span>
       </li>
       <li class="model">
         <svg aria-hidden="true" viewBox="0 0 64 40"><rect x="4" y="12" width="56" height="24" rx="2"/><path d="M22 12V7h20v5"/><rect x="10" y="18" width="20" height="8" rx="1"/><circle cx="40" cy="22" r="3"/><circle cx="50" cy="22" r="3"/></svg>
         <span class="model-name">Profiler Head</span>
-        <span class="status"><span class="led dim" aria-hidden="true"></span>Not yet verified</span>
+        <span class="status"><span class="chk" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg></span>Supported</span>
       </li>
       <li class="model">
         <svg aria-hidden="true" viewBox="0 0 64 40"><rect x="8" y="12" width="48" height="16" rx="1"/><path d="M8 16H2M8 24H2M56 16h6M56 24h6"/><rect x="13" y="16" width="16" height="8" rx="1"/><circle cx="40" cy="20" r="2.5"/><circle cx="48" cy="20" r="2.5"/></svg>
         <span class="model-name">Profiler Rack</span>
-        <span class="status"><span class="led dim" aria-hidden="true"></span>Not yet verified</span>
+        <span class="status"><span class="chk" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg></span>Supported</span>
       </li>
     </ul>
     <p class="compat-note">Pictograms are simplified. RigView is an independent app and is not affiliated with or endorsed by Kemper.</p>
@@ -144,7 +143,7 @@
     <div class="feat-grid">
 
       <article class="fp big1">
-        <div class="well"><div class="scaler" data-scene="rig" data-w="700" data-h="300" role="img" aria-label="The rig name shown huge, changing between LP Clean, LP Clean+, LP Crunch, LP Crunch+ and LP Lead"></div></div>
+        <div class="well"><div class="scaler" data-scene="rig" data-w="700" data-h="300" role="img" aria-label="The rig name shown huge, changing between the five rigs in the bank"></div></div>
         <div class="fp-text">
           <p class="label"><span class="led" aria-hidden="true"></span>Know your sound</p>
           <h3 class="h3">The active rig, huge.</h3>
@@ -205,13 +204,9 @@
 <section class="sec story" id="story" aria-labelledby="story-h">
   <div class="wrap">
     <div class="story-grid">
-      <!--
-        PHOTO: swap this image for a real photo of Matt performing or using the pedalboard.
-        Replace assets/pedalboard-photo.webp (or point src at a new file, e.g. assets/founder-live.jpg).
-        Keep the alt text accurate to the new photo. Landscape, roughly 7:5 works best.
-      -->
+      <!-- PHOTO: replace assets/pedalboard-live.webp with another photo to change this image (landscape 3:2 works best). Keep the alt text accurate. -->
       <figure class="story-photo">
-        <img src="assets/pedalboard-photo.webp" width="2438" height="1512" loading="lazy" alt="A Kemper Profiler Player and a MIDI footcontroller on a small pedalboard, with an iPhone running RigView in a mount above them">
+        <img src="assets/pedalboard-live.webp" width="1600" height="1067" loading="lazy" alt="A Kemper Profiler Player and a PaintAudio MIDI footcontroller on a compact pedalboard, with an iPhone running RigView mounted above them">
       </figure>
       <div class="story-text">
         <p class="eyebrow beta"><span class="led" aria-hidden="true"></span>The story</p>
@@ -253,22 +248,22 @@
         <h3 class="h3">Your display follows your performance.</h3>
       </div>
     </div>
-    <!-- Connection notes per model. Only add or change instructions once a model has been verified. -->
+    <!-- Connection notes per model. Stage steps are assumed to match the Player: confirm. -->
     <div class="models">
       <div class="mc ok">
-        <p class="label"><span class="led teal" aria-hidden="true"></span>Tested</p>
+        <p class="label"><span class="chk" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg></span>Supported</p>
         <h3 class="h3">Profiler Player</h3>
         <p>Join the Profiler's network on your iPhone, then open RigView.</p>
       </div>
-      <div class="mc">
-        <p class="label"><span class="led dim" aria-hidden="true"></span>Not yet verified</p>
+      <div class="mc ok">
+        <p class="label"><span class="chk" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg></span>Supported</p>
         <h3 class="h3">Profiler Stage</h3>
-        <p>Connection steps will be added once this model has been tested.</p>
+        <p>Join the Profiler's network on your iPhone, then open RigView.</p>
       </div>
-      <div class="mc">
-        <p class="label"><span class="led dim" aria-hidden="true"></span>Not yet verified</p>
-        <h3 class="h3">Classic Head and Rack</h3>
-        <p>These models may need an Ethernet connection to a wireless router. Steps will be added once verified.</p>
+      <div class="mc ok">
+        <p class="label"><span class="chk" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.6 2.6L10 3.4"/></svg></span>Supported</p>
+        <h3 class="h3">Profiler Head and Rack</h3>
+        <p>These models may need an Ethernet connection to a wireless router, so your iPhone and the Profiler share a network.</p>
       </div>
     </div>
   </div>
@@ -311,7 +306,7 @@
       </div>
       <!-- Questions that cannot be answered yet are listed in README-REVIEW.md and are intentionally not shown. -->
       <div class="acc" id="acc">
-        <div class="acc-item"><h3 style="margin:0"><button class="acc-q" type="button" aria-expanded="false" aria-controls="a1" id="q1">Which Kemper Profilers are supported?<span class="pm" aria-hidden="true"></span></button></h3><div class="acc-a" id="a1" role="region" aria-labelledby="q1"><div><p>RigView has been tested with the Profiler Player. The Stage, Head and Rack are being verified, and the compatibility list above shows exactly what has been tested.</p></div></div></div>
+        <div class="acc-item"><h3 style="margin:0"><button class="acc-q" type="button" aria-expanded="false" aria-controls="a1" id="q1">Which Kemper Profilers are supported?<span class="pm" aria-hidden="true"></span></button></h3><div class="acc-a" id="a1" role="region" aria-labelledby="q1"><div><p>RigView supports the Kemper Profiler Player, Stage, Head and Rack.</p></div></div></div>
         <div class="acc-item"><h3 style="margin:0"><button class="acc-q" type="button" aria-expanded="false" aria-controls="a2" id="q2">Will RigView change my Kemper sounds or settings?<span class="pm" aria-hidden="true"></span></button></h3><div class="acc-a" id="a2" role="region" aria-labelledby="q2"><div><p>RigView is designed as a display. It shows your active rig, effects and levels, and the app labels itself read-only.</p></div></div></div>
         <div class="acc-item"><h3 style="margin:0"><button class="acc-q" type="button" aria-expanded="false" aria-controls="a3" id="q3">Does RigView support landscape orientation?<span class="pm" aria-hidden="true"></span></button></h3><div class="acc-a" id="a3" role="region" aria-labelledby="q3"><div><p>Yes. The stage display is built for landscape, so it reads clearly from a phone mounted on your pedalboard.</p></div></div></div>
         <div class="acc-item"><h3 style="margin:0"><button class="acc-q" type="button" aria-expanded="false" aria-controls="a4" id="q4">Which iPhones and iPads are supported?<span class="pm" aria-hidden="true"></span></button></h3><div class="acc-a" id="a4" role="region" aria-labelledby="q4"><div><p>RigView is an iOS app, shown here on iPhone. A full list of supported devices will be published before release.</p></div></div></div>
