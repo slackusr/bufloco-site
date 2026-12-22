@@ -30,8 +30,8 @@ section .row button:before{content:"";flex:none;width:9px;height:9px;border-radi
 section .row button:hover{border-color:#3d6a5f}
 section .row button[aria-pressed=true]{background:#0e1e1a;border-color:var(--t);color:var(--tx)}
 section .row button[aria-pressed=true]:before{background:var(--t);box-shadow:0 0 12px rgba(53,211,191,.75)}
-#boost[aria-pressed=true],#morph[aria-pressed=true]{border-color:var(--pk)}
-#boost[aria-pressed=true]:before,#morph[aria-pressed=true]:before{background:var(--pk);box-shadow:0 0 12px rgba(217,0,76,.8)}
+#boost[aria-pressed=true],#morph[aria-pressed=true]{border-color:#e40008}
+#boost[aria-pressed=true]:before,#morph[aria-pressed=true]:before{background:#e40008;box-shadow:0 0 12px rgba(228,0,8,.75)}
 button:focus-visible{outline:3px solid var(--t)!important;outline-offset:2px}
 
 /* instruction line above the virtual foot controller (inserted by demo-mount.js) */
