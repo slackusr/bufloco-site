@@ -2,7 +2,7 @@
 (function(){
   'use strict';
   var RM=window.matchMedia('(prefers-reduced-motion: reduce)');
-  var RIGS=['JR Clean','JR Clean+','JR Crunch','JR Crunch+','JR Crunch+'];
+  var RIGS=['JR Clean','JR Clean+','JR Crunch','JR Crunch+','JR Solo'];
   var FX=[['Wah Wah','#ff9a3d'],['Graphic<br>Equalizer','#ffdc47'],['Kemper<br>Drive','#ff9a3d'],['Lead<br>Booster','#ff9a3d'],['Single<br>Delay','#70d9fa'],['Legacy<br>Reverb','#70d9fa']];
   var PRESET=[[0,0,0,0,0,1],[1,1,0,0,0,1],[0,0,1,0,0,1],[0,1,1,0,1,1],[1,1,1,1,0,1]];
   function el(t,c,css,txt){var e=document.createElement(t);if(c)e.className=c;if(css)e.style.cssText=css;if(txt!=null)e.textContent=txt;return e}
