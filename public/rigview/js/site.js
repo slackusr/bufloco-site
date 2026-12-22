@@ -13,6 +13,18 @@
   nav.addEventListener('click',function(e){if(e.target.closest('.nav-links a'))setMenu(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);tog.focus()}});
 
+  /* "Try RigView" buttons: scroll so the heading shows if the display and controller still fit on screen, otherwise land on the display */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href="#demo"]');if(!a)return;
+    var head=$('#demo .sec-head'),slot=$('#rigview-demo');if(!head||!slot)return;
+    e.preventDefault();
+    var y=window.scrollY,navH=nav.offsetHeight||72,vh=window.innerHeight,
+        hTop=head.getBoundingClientRect().top+y,sr=slot.getBoundingClientRect(),sTop=sr.top+y,sBot=sr.bottom+y;
+    var t=Math.max(hTop-navH-16,sBot-vh+16);t=Math.min(t,sTop-navH-8);t=Math.max(0,t);
+    window.scrollTo({top:t,behavior:RM.matches?'auto':'smooth'});
+    if(history.replaceState)history.replaceState(null,'','#demo');
+  });
+
   /* footer links: only those with a real URL */
   var fl=$('#foot-links'), links=C.footerLinks||{}, items=[['Support','support'],['Contact','contact'],['Privacy','privacy'],['Terms','terms']];
   items.forEach(function(i){var u=links[i[1]];if(u){var li=document.createElement('li'),a=document.createElement('a');a.textContent=i[0];a.href=u;li.appendChild(a);fl.appendChild(li)}});
