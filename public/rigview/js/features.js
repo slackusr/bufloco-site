@@ -3,7 +3,7 @@
   'use strict';
   var RM=window.matchMedia('(prefers-reduced-motion: reduce)');
   var RIGS=['JR Clean','JR Clean+','JR Crunch','JR Crunch+','JR Solo'];
-  var FX=[['Wah Wah','#ff9a3d'],['Graphic<br>Equalizer','#ffdc47'],['Kemper<br>Drive','#ff9a3d'],['Lead<br>Booster','#ff9a3d'],['Single<br>Delay','#70d9fa'],['Legacy<br>Reverb','#70d9fa']];
+  var FX=[['Wah Wah','#ff9a3d'],['Graphic<br>Equalizer','#ffdc47'],['Kemper<br>Drive','#ff5a52'],['Lead<br>Booster','#ff5a52'],['Single<br>Delay','#5bf08e'],['Legacy<br>Reverb','#5bf08e']];
   var PRESET=[[0,0,0,0,0,1],[1,1,0,0,0,1],[0,0,1,0,0,1],[0,1,1,0,1,1],[1,1,1,1,0,1]];
   function el(t,c,css,txt){var e=document.createElement(t);if(c)e.className=c;if(css)e.style.cssText=css;if(txt!=null)e.textContent=txt;return e}
   function box(p,c,x,y,w,h,txt){var e=el('div',c,'left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px',txt);p.appendChild(e);return e}
