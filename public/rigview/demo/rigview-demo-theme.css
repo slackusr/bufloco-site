@@ -3,7 +3,7 @@
    Selectors target the simulator's ids, so a new simulator version keeps working as long as they stay. */
 @font-face{font-family:'Barlow Condensed';font-weight:700;src:url(../assets/fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-weight:800;src:url(../assets/fonts/barlow-condensed-latin-800-normal.woff2) format('woff2')}
-:root{--t:#35D3BF;--o:#F27042;--tx:#F3F6F4;--tx2:#A8B8B1;--ln:#22372F;--fd:'Barlow Condensed','Arial Narrow',system-ui,sans-serif}
+:root{--t:#35D3BF;--pk:#FF2864;--tx:#F3F6F4;--tx2:#A8B8B1;--ln:#22372F;--fd:'Barlow Condensed','Arial Narrow',system-ui,sans-serif}
 html,body{background:transparent!important}
 main{max-width:none!important;padding:12px clamp(10px,1.6vw,14px) 14px!important;background:none!important}
 header{margin:0 0 12px!important;justify-content:flex-end!important}
@@ -17,7 +17,7 @@ header small,footer{display:none!important}
 section{position:relative;display:grid;gap:clamp(12px,2vw,20px);margin-top:clamp(22px,3.4vw,38px);padding:clamp(14px,2.4vw,26px);border:1px solid var(--ln);border-radius:16px;background:repeating-linear-gradient(45deg,rgba(53,211,191,.05) 0 1px,transparent 1px 13px),repeating-linear-gradient(-45deg,rgba(53,211,191,.05) 0 1px,transparent 1px 13px),linear-gradient(180deg,#121d19,#0c1411);box-shadow:0 30px 60px rgba(0,0,0,.45)}
 section:before{content:"";position:absolute;left:16px;right:16px;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(53,211,191,.7),transparent)}
 section>label{display:flex;align-items:center;gap:10px;font:700 .8125rem var(--fd);letter-spacing:.2em;color:var(--tx2)}
-section>label:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--o);box-shadow:0 0 12px rgba(242,112,66,.75)}
+section>label:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--pk);box-shadow:0 0 12px rgba(217,0,76,.8)}
 .switches{gap:clamp(6px,1.6vw,16px)!important}
 .switches button{display:grid;justify-items:center;align-content:start;gap:8px;padding:clamp(8px,1.6vw,14px) 2px 10px;background:#0b1310;border:1px solid #28403a;border-radius:12px;color:var(--tx2);font-size:clamp(.66rem,.5rem + .7vw,1.0625rem);font-weight:700;line-height:1.05;text-align:center;min-height:44px}
 .switches button b{display:grid;place-items:center;width:clamp(34px,6.2vw,56px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4a5752,#171f1c 70%);border:3px solid #26352f;font-size:clamp(.9rem,.6rem + 1vw,1.5rem);color:var(--tx);letter-spacing:.02em}
@@ -30,8 +30,8 @@ section .row button:before{content:"";flex:none;width:9px;height:9px;border-radi
 section .row button:hover{border-color:#3d6a5f}
 section .row button[aria-pressed=true]{background:#0e1e1a;border-color:var(--t);color:var(--tx)}
 section .row button[aria-pressed=true]:before{background:var(--t);box-shadow:0 0 12px rgba(53,211,191,.75)}
-#boost[aria-pressed=true],#morph[aria-pressed=true]{border-color:var(--o)}
-#boost[aria-pressed=true]:before,#morph[aria-pressed=true]:before{background:var(--o);box-shadow:0 0 12px rgba(242,112,66,.75)}
+#boost[aria-pressed=true],#morph[aria-pressed=true]{border-color:var(--pk)}
+#boost[aria-pressed=true]:before,#morph[aria-pressed=true]:before{background:var(--pk);box-shadow:0 0 12px rgba(217,0,76,.8)}
 button:focus-visible{outline:3px solid var(--t)!important;outline-offset:2px}
 
 /* instruction line above the virtual foot controller (inserted by demo-mount.js) */
