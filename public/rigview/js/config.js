@@ -12,6 +12,7 @@ window.RIGVIEW_CONFIG = {
     support: null,
     contact: null,
     privacy: null,
-    terms: null
+    terms: null,
+    releaseNotes: null
   }
 };
