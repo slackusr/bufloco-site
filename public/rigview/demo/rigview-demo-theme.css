@@ -33,3 +33,7 @@ section .row button[aria-pressed=true]:before{background:var(--t);box-shadow:0 0
 #boost[aria-pressed=true],#morph[aria-pressed=true]{border-color:var(--o)}
 #boost[aria-pressed=true]:before,#morph[aria-pressed=true]:before{background:var(--o);box-shadow:0 0 12px rgba(242,112,66,.75)}
 button:focus-visible{outline:3px solid var(--t)!important;outline-offset:2px}
+
+/* instruction line above the virtual foot controller (inserted by demo-mount.js) */
+#rv-inst{margin:clamp(18px,3vw,28px) 0 0;text-align:center;font:700 clamp(.8rem,.7rem + .4vw,.9375rem) var(--fd);letter-spacing:.16em;text-transform:uppercase;color:var(--tx2)}
+#rv-inst+section{margin-top:12px}

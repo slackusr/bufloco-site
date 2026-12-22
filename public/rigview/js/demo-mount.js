@@ -11,6 +11,7 @@
   function themeAndSize(f){
     try{
       var d=f.contentDocument;if(!d||!d.documentElement)return;
+      var sec=d.querySelector('section');if(sec&&cfg.instruction&&!d.getElementById('rv-inst')){var ins=d.createElement('p');ins.id='rv-inst';ins.textContent=cfg.instruction;sec.parentNode.insertBefore(ins,sec)}
       if(cfg.theme){var l=d.createElement('link');l.rel='stylesheet';l.href=new URL(cfg.theme,location.href).href;d.head.appendChild(l)}
       var fit=function(){var el=d.querySelector('main')||d.body,h=Math.ceil(el.getBoundingClientRect().height);if(h>200)f.style.height=h+'px'};
       f.contentWindow.addEventListener('resize',fit);
@@ -29,7 +30,7 @@
       s.onload=function(){if(window.RigViewDemo&&window.RigViewDemo.mount){window.RigViewDemo.mount(slot,cfg.options||{});ready()}};
       document.body.appendChild(s);
     } else {
-      var f=document.createElement('iframe');f.src=cfg.src;f.title=cfg.title||'RigView interactive demo';f.loading='lazy';
+      var f=document.createElement('iframe');f.src=cfg.src;f.title=cfg.title||'RigView interactive demo';f.loading='eager';
       f.allow='fullscreen';f.setAttribute('referrerpolicy','no-referrer');
       f.addEventListener('load',function(){themeAndSize(f);ready()});slot.appendChild(f);
       window.addEventListener('message',function(e){
@@ -38,5 +39,6 @@
       });
     }
   }
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();mount()}},{rootMargin:'400px'});io.observe(slot)}else mount();
+  /* Load the demo as soon as the page itself has loaded, so it is ready before visitors scroll to it. */
+  if(document.readyState==='complete')mount();else window.addEventListener('load',mount);
 })();
