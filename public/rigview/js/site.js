@@ -26,7 +26,7 @@
   });
 
   /* footer links: only those with a real URL */
-  var fl=$('#foot-links'), links=C.footerLinks||{}, items=[['Support','support'],['Contact','contact'],['Privacy','privacy'],['Terms','terms']];
+  var fl=$('#foot-links'), links=C.footerLinks||{}, items=[['Support','support'],['Contact','contact'],['Privacy Policy','privacy'],['Terms of Use','terms'],['Release Notes','releaseNotes']];
   items.forEach(function(i){var u=links[i[1]];if(u){var li=document.createElement('li'),a=document.createElement('a');a.textContent=i[0];a.href=u;li.appendChild(a);fl.appendChild(li)}});
   var yr=$('#yr'); if(yr) yr.textContent=new Date().getFullYear();
 

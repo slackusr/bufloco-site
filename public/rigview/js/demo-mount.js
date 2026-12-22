@@ -13,9 +13,16 @@
       var d=f.contentDocument;if(!d||!d.documentElement)return;
       var sec=d.querySelector('section');if(sec&&cfg.instruction&&!d.getElementById('rv-inst')){var ins=d.createElement('p');ins.id='rv-inst';ins.textContent=cfg.instruction;sec.parentNode.insertBefore(ins,sec)}
       if(cfg.theme){var l=d.createElement('link');l.rel='stylesheet';l.href=new URL(cfg.theme,location.href).href;d.head.appendChild(l)}
-      var fit=function(){var el=d.querySelector('main')||d.body,h=Math.ceil(el.getBoundingClientRect().height);if(h>200)f.style.height=h+'px'};
+      /* Follow the simulator's real content height. Re-measured on any size change, orientation change, font load or parent resize. */
+      var raf=0,last=0,m=d.querySelector('main')||d.body;
+      var measure=function(){raf=0;var h=Math.ceil(Math.max(m.getBoundingClientRect().height,d.body.scrollHeight));if(h>200&&h!==last){last=h;f.style.height=h+'px'}};
+      var fit=function(){if(!raf)raf=requestAnimationFrame(measure)};
       f.contentWindow.addEventListener('resize',fit);
-      if('ResizeObserver' in window){var ro=new ResizeObserver(fit);ro.observe(d.querySelector('main')||d.body)}
+      window.addEventListener('resize',fit);window.addEventListener('orientationchange',fit);
+      if('ResizeObserver' in window){var ro=new ResizeObserver(fit);ro.observe(m);ro.observe(d.body);ro.observe(f)}
+      if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit);
+      if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+      measure();
       setTimeout(fit,50);setTimeout(fit,400);
     }catch(e){}
   }
