@@ -47,7 +47,30 @@ aside{text-align:center;color:#969ba7;padding:.85cqw 1cqw;font-size:.96cqw}
 #wave{margin-top:1.1cqw;color:#ffda0a;letter-spacing:.14em;font-size:1.05cqw}
 #wave svg{display:block;margin:0 auto .25cqw;width:15.2cqw;background:#10151a;border:1px solid #554b19;border-radius:.6cqw}
 #wave path{filter:drop-shadow(0 0 4px #ffd90980)}
-@media(prefers-reduced-motion:no-preference){#wave path{animation:rock 2.45s ease-in-out infinite alternate}@keyframes rock{from{transform:translateX(-84px)}to{transform:translateX(54px)}}}
+@media(prefers-reduced-motion:no-preference){
+ #wave path{animation:rock 13.6s cubic-bezier(.38,0,.58,1) infinite}
+ @keyframes rock{
+  0%,100%{transform:translateX(-66px)}
+  6%{transform:translateX(11px)}
+  9%{transform:translateX(-22px)}
+  16%{transform:translateX(86px)}
+  20%{transform:translateX(39px)}
+  24%{transform:translateX(67px)}
+  33%{transform:translateX(-91px)}
+  37%{transform:translateX(-47px)}
+  40%{transform:translateX(-70px)}
+  49%{transform:translateX(58px)}
+  54%{transform:translateX(-9px)}
+  57%{transform:translateX(18px)}
+  63%{transform:translateX(-61px)}
+  73%{transform:translateX(94px)}
+  79%{transform:translateX(4px)}
+  83%{transform:translateX(43px)}
+  90%{transform:translateX(-44px)}
+  93%{transform:translateX(-16px)}
+ }
+}
+
 #rigs,#fx,.switches{display:grid;grid-template-columns:repeat(5,1fr);gap:.62cqw}
 .tile{border-radius:.8cqw;display:grid;align-content:center;gap:.48cqw;height:6.8cqw;padding-left:.75cqw;overflow:hidden}
 .tile b{font-size:2.18cqw;transform:scaleX(.73)}
@@ -77,6 +100,14 @@ aside{text-align:center;color:#969ba7;padding:.85cqw 1cqw;font-size:.96cqw}
 #name{-webkit-text-stroke:.22cqw;position:relative;top:-.55cqw}
 #slot{-webkit-text-stroke:.42cqw}
 .tile b{-webkit-text-stroke:.05cqw;transform:scaleX(.76)}
+
+section{margin-top:24px;padding:14px;border-radius:15px;background:#101a16;border:1px solid #263b34}
+.switches,section .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.switches{margin:10px 0 8px}
+section button{font-size:clamp(10px,2.65vw,15px);padding:8px 0;min-width:0}
+.switches b{display:block;font-size:1.35em;margin-bottom:3px}
+footer{font-size:13px;color:#b3c6bf}
+@media(max-width:500px){section{padding:8px}section .row button{font-size:clamp(10px,2.65vw,12px)}.switches,section .row{gap:4px}}
 </style>
 <main>
 <header><small>RigView / Interactive demo</small><button id="reset">↺ Reset</button></header>
@@ -102,19 +133,46 @@ aside{text-align:center;color:#969ba7;padding:.85cqw 1cqw;font-size:.96cqw}
 <div class="switches" id="keys"></div>
 <div class="row"><button id="boost">Boost</button><button id="morph">Morph</button><button id="wah">Wah</button><button id="tune">Tuner</button><button id="signal">Signal</button></div>
 </section>
-<footer>Toggle Wah to see the pedal sweep below the tuner. Signal controls the simulated guitar input.</footer>
+<footer>Select a rig and tap Morph to watch gain rise. Try Wah for a pedal sweep or Boost to lift Rig Out.</footer>
 </main>
 <script>
 // Sample bank. Replace with validated profiles when available.
-const bank=[['Clean',18,[1]],['Clean+',28,[3]],['Crunch',41,[2]],['Crunch+',54,[2,3]],['Crunch+',68,[1,2,5]]];
+const bank=[['Clean',18,[1]],['Clean+',28,[3]],['Crunch',41,[2]],['Crunch+',54,[2,3]],['Solo',68,[1,2,5]]];
 const $=id=>document.getElementById(id);
 const initial=()=>({rig:1,morph:true,boost:false,wah:true,tune:false,signal:!matchMedia('(prefers-reduced-motion: reduce)').matches});
 let state=initial(),beat=0;
+// Gain in the demo is a relative change from the selected profile.
+let shownGain=0, ramp=0;
+function drawGain(value){
+ shownGain=value;
+ $('gain').textContent=Math.round(value)+'%';
+ $('bar').style.setProperty('--value',value+'%');
+}
+function morphGain(){
+ cancelAnimationFrame(ramp);
+ const start=performance.now(),from=shownGain,base=bank[state.rig][1];
+ const target=base*(state.morph?1.20:1);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){drawGain(target);return}
+ function step(now){
+  const p=Math.max(0,Math.min(1,(now-start)/2400));
+  drawGain(from+(target-from)*p*p*(3-2*p));
+  if(p<1)ramp=requestAnimationFrame(step);
+ }
+ ramp=requestAnimationFrame(step);
+}
+function loadRig(){
+ cancelAnimationFrame(ramp);
+ drawGain(bank[state.rig][1]);render();
+ if(state.morph)morphGain();
+}
 function tick(){
  const live=state.signal&&!state.tune;
- const level=live?Math.round(35+42*Math.abs(Math.sin(beat*.44))):0;
- $('stack').style.width=level+'%';
- $('out').style.width=(live?Math.min(100,level+(state.boost?20:5)):0)+'%';
+ // One shared playing envelope, separate output response and boost.
+ const env=.50+.28*Math.sin(beat*.49)+.15*Math.sin(beat*.97+.4)+.07*Math.sin(beat*.21);
+ const stack=live?20+48*env:0;
+ const output=live?29+57*env+(state.boost?11:0):0;
+ $('stack').style.width=stack+'%';
+ $('out').style.width=output+'%';
  const string=Math.floor(beat/18)%6, p=beat%18;
  const cents=state.signal?((string%2?1:-1)*4.3*Math.exp(-p/7)+1.55*Math.sin(beat*.51)+.48*Math.sin(beat*1.3)):0;
  const side=!state.signal?-1:Math.abs(cents)<1.65?1:cents<0?0:2;
@@ -139,7 +197,7 @@ function render(){
  $('name').textContent='JR '+rig.toUpperCase();
  $('flags').innerHTML=(state.morph?'<b><span>MORPH</span></b>':'')+(state.boost?'<b class="pulse"><span>BOOST</span><em>+3 dB</em></b>':'');
  $('tune').textContent=state.tune?'Exit':'Tuner';
- $('gain').textContent=gain+'%';
+
  $('rigs').innerHTML=bank.map(([title],i)=>{
  const active=i===state.rig;
  $('key'+i).setAttribute('aria-pressed',String(active));
@@ -148,7 +206,7 @@ function render(){
  $('count').textContent='RIG '+(state.rig+1)+' OF 5';
  $('wave').hidden=!state.wah;
  $('stage').setAttribute('aria-hidden',String(state.tune));
- $('bar').style.setProperty('--value',Math.floor(gain/10)*10+'%');
+
  const enabled=[...fx,state.boost?4:-1,state.wah?0:-1];
  $('fx').innerHTML=['Wah Wah','Graphic<br>Equalizer','Kemper<br>Drive','Graphic<br>Equalizer','Lead<br>Booster','Legacy<br>Reverb'].map((x,i)=>'<div '+(enabled.includes(i)?'class="active" style="--edge:'+['#ff9837','#ffdf00','#ff9933','#ffdf00','#ff9837','#70d9fa'][i]+'"':'')+'><b>'+x+'</b></div>').join('');
  const title=$('name');
@@ -158,13 +216,13 @@ function render(){
 }
 bank.forEach(([title],i)=>{
  const key=document.createElement('button');key.id='key'+i;key.innerHTML='<b>0'+(i+1)+'</b>'+title;
- key.onclick=()=>{state={...initial(),morph:false,wah:false,signal:state.signal,rig:i};render()};
+ key.onclick=()=>{state={...initial(),morph:false,wah:false,signal:state.signal,rig:i};loadRig()};
  $('keys').appendChild(key);
 });
-for(const id of ['boost','morph','wah','tune','signal'])$(id).onclick=()=>{state[id]=!state[id];if(id==="signal")beat=0;render()};
-$('reset').onclick=()=>{state=initial();beat=0;render()};
+for(const id of ['boost','morph','wah','tune','signal'])$(id).onclick=()=>{state[id]=!state[id];if(id==="morph")morphGain();if(id==="signal")beat=0;render()};
+$('reset').onclick=()=>{state=initial();beat=0;loadRig()};
 function clock(){$('clock').textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}
 clock();setInterval(clock,10000);
-render();
+loadRig();
 setInterval(()=>{if(state.signal&&!document.hidden)tick()},180);
 </script></html>
