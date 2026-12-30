@@ -19,7 +19,7 @@ button[aria-pressed=true]{background:#36d7bf;color:#08211c;border-color:#48f1d5}
 .head strong{font-size:1.76cqw;margin-right:.8cqw}
 #clock{position:absolute;left:38%;font:bold 2.1cqw monospace}
 .head span{display:flex;align-items:center;gap:.55cqw}
-.head svg{width:9.3cqw;height:2.3cqw}
+.head svg{width:6.2cqw;height:2.3cqw}
 .live{display:grid;grid-template-columns:14.65cqw 1fr 20.3cqw;gap:1.2cqw;height:21.1cqw;margin:.5cqw 0}
 article,aside,.tile,#fx div{background:var(--panel);border-radius:1cqw}
 article{text-align:center;padding:.6cqw 0;display:grid;align-content:space-between;font-weight:950;font-size:1.7cqw}
@@ -35,48 +35,21 @@ article span{font-size:1.16cqw;font-weight:750}
 #flags em{font:800 1.6cqw system-ui}
 @media(prefers-reduced-motion:no-preference){#flags .pulse{animation:pulse 2s steps(1) infinite}@keyframes pulse{50%{opacity:.55}}}
 aside{text-align:center;color:#969ba7;padding:.85cqw 1cqw;font-size:.96cqw}
-.levels{display:grid;grid-template-columns:1fr 1fr;gap:.85cqw;text-align:left;font-size:1.16cqw;margin-bottom:1.1cqw}
+.levels{display:grid;grid-template-columns:1fr;gap:.85cqw;text-align:left;font-size:1.16cqw;margin-bottom:1.1cqw}
 .levels b{display:block;font:950 3.25cqw/1.5 system-ui;color:white}
 .levels i,.meters i{display:block;background:#343942;height:.58cqw;mask:repeating-linear-gradient(90deg,black 0 8%,transparent 8% 10%)}
-.levels i:before{content:"";display:block;height:100%;background:var(--blue);width:var(--value,100%)}
+.levels i:before{content:"";display:block;height:100%;background:var(--blue);width:var(--value,0%)}
 #pitch{font:600 1.95cqw/1.32 monospace;letter-spacing:.43cqw;white-space:nowrap}
 #pitch span{color:#535862}
 #verdict{font-size:.9cqw}
 #verdict:before,#verdict:after{color:white;content:"−";float:left}
 #verdict:after{content:"+";float:right}
-#wave{margin-top:1.1cqw;color:#ffda0a;letter-spacing:.14em;font-size:1.05cqw}
-#wave svg{display:block;margin:0 auto .25cqw;width:15.2cqw;background:#10151a;border:1px solid #554b19;border-radius:.6cqw}
-#wave path{filter:drop-shadow(0 0 4px #ffd90980)}
-@media(prefers-reduced-motion:no-preference){
- #wave path{animation:rock 13.6s cubic-bezier(.38,0,.58,1) infinite}
- @keyframes rock{
-  0%,100%{transform:translateX(-66px)}
-  6%{transform:translateX(11px)}
-  9%{transform:translateX(-22px)}
-  16%{transform:translateX(86px)}
-  20%{transform:translateX(39px)}
-  24%{transform:translateX(67px)}
-  33%{transform:translateX(-91px)}
-  37%{transform:translateX(-47px)}
-  40%{transform:translateX(-70px)}
-  49%{transform:translateX(58px)}
-  54%{transform:translateX(-9px)}
-  57%{transform:translateX(18px)}
-  63%{transform:translateX(-61px)}
-  73%{transform:translateX(94px)}
-  79%{transform:translateX(4px)}
-  83%{transform:translateX(43px)}
-  90%{transform:translateX(-44px)}
-  93%{transform:translateX(-16px)}
- }
-}
-
+#wave{margin-top:1.4cqw}#wave span{display:block;width:15.2cqw;margin:0 auto;padding:.5cqw 0;border:.14cqw solid #ffd60a;border-radius:.6cqw;color:#ffd60a;font-size:1.3cqw;letter-spacing:.14em;background:#14171a}
 #rigs,#fx,.switches{display:grid;grid-template-columns:repeat(5,1fr);gap:.62cqw}
 .tile{border-radius:.8cqw;display:grid;align-content:center;gap:.48cqw;height:6.8cqw;padding-left:.75cqw;overflow:hidden}
 .tile b{font-size:2.18cqw;transform:scaleX(.73)}
 #fx{grid-template-columns:repeat(8,minmax(0,1fr));margin:.6cqw 0 1.1cqw}
 #fx div{height:5.55cqw;display:grid;place-content:center;text-align:center;border-radius:.65cqw;color:#cdd0d4;border:.11cqw solid var(--edge,#363b43);position:relative;padding-right:1cqw}
-#fx div:last-child{grid-column:8}
 #fx div:after{position:absolute;content:"";right:.35cqw;top:44%;width:.65cqw;height:.65cqw;background:var(--edge,#42454d);border-radius:50%}
 #fx b{font-size:1.96cqw;transform-origin:center;transform:scaleX(.76);line-height:1.18}
 #fx .active{background:color-mix(in srgb,var(--edge) 16%,#14171e);color:white}
@@ -90,7 +63,7 @@ aside{text-align:center;color:#969ba7;padding:.85cqw 1cqw;font-size:.96cqw}
 #full .row{font-size:2cqw}
 #leds{display:flex;gap:3cqw;justify-content:center}
 #leds i{height:3cqw;width:3cqw;border-radius:50%;background:#445477}
-#leds .lit{background:var(--tint);box-shadow:0 0 2cqw var(--tint)}
+#leds i:nth-child(1){background:#4a3420}#leds i:nth-child(2){background:#1d3a2b}#leds i:nth-child(3){background:#3a2f26}#leds i:nth-child(1).lit{background:#ff9a2e;box-shadow:0 0 2cqw #ff9a2e}#leds i:nth-child(2).lit{background:#3ddc6f;box-shadow:0 0 2cqw #3ddc6f}#leds i:nth-child(3).lit{background:#ff9a2e;box-shadow:0 0 2cqw #ff9a2e}
 #result{color:var(--tint);font-size:3cqw}
 #track{position:relative;background:#445477;height:1.25cqw;border-radius:3cqw}
 #track:before,#dot{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:3cqw;width:2px;background:white}
@@ -102,7 +75,7 @@ aside{text-align:center;color:#969ba7;padding:.85cqw 1cqw;font-size:.96cqw}
 .tile b{-webkit-text-stroke:.05cqw;transform:scaleX(.76)}
 
 section{margin-top:24px;padding:14px;border-radius:15px;background:#101a16;border:1px solid #263b34}
-.switches,section .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.switches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}section .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .switches{margin:10px 0 8px}
 section button{font-size:clamp(10px,2.65vw,15px);padding:8px 0;min-width:0}
 .switches b{display:block;font-size:1.35em;margin-bottom:3px}
@@ -114,16 +87,15 @@ footer{font-size:13px;color:#b3c6bf}
 <div id="phone">
 <div id="stage">
 <div class="head"><span><strong>RIGVIEW</strong> STAGE</span><time id="clock"></time><span><i style="color:#39d265;font-style:normal">●</i> PLAYER CONNECTED
-<svg viewBox="0 0 190 46" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="5" y="20" width="24" height="20" rx="3"/><path d="M25 20V12a9 9 0 0118 0v5M74 24h8l6-20 6 38 6-30 5 12h10"/><circle cx="164" cy="23" r="15" stroke-dasharray="8 4" stroke-width="7"/><circle cx="164" cy="23" r="6"/></svg></span></div>
+<svg viewBox="0 0 106 46" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="5" y="20" width="24" height="20" rx="3"/><path d="M25 20V12a9 9 0 0118 0v5"/><circle cx="86" cy="23" r="15" stroke-dasharray="8 4" stroke-width="7"/><circle cx="86" cy="23" r="6"/></svg></span></div>
 <div class="live"><article class="on">BANK 01<strong id="slot"></strong><span id="count"></span></article>
 <div id="title" aria-live="polite"><div id="now">NOW PLAYING</div><div id="name"></div><div id="flags"></div></div>
-<aside><div class="levels"><div>VOL<b>100%</b><i></i></div><div>GAIN<b id="gain"></b><i id="bar"></i></div></div>LIVE TUNER<div id="pitch"></div><div id="verdict"></div>
-<div id="wave"><svg viewBox="0 0 310 62" aria-label="Wah pedal position"><g stroke="#292e33"><line x1="9" x2="301" y1="20" y2="20"/><line x1="9" x2="301" y1="42" y2="42"/></g>
-<path d="M-100 49 H100 C129 49 130 14 155 14 S181 49 210 49 H410" stroke="#ffdc0a" stroke-width="4.5" fill="none"/></svg>WAH</div></aside></div>
+<aside><div class="levels"><div>GAIN<b id="gain"></b><i id="bar"></i></div></div>LIVE TUNER<div id="pitch"></div><div id="verdict"></div>
+<div id="wave"><span>WAH</span></div></aside></div>
 <div id="rigs"></div><div id="fx"></div>
-<div class="meters">STACK<i><b id="stack"></b></i>RIG OUT<i><b id="out"></b></i></div><div id="read">READ ONLY　•　SIMULATION</div></div>
+<div id="read">READ ONLY　•　USB</div></div>
 <div id="full" hidden>
-<div class="row"><span>TUNER</span><span>● SIMULATION</span></div>
+<div class="row"><span>TUNER</span><span></span></div>
 <strong id="note"></strong><div id="leds"><i></i><i></i><i></i></div>
 <div id="result"></div><div id="track"><div id="dot"></div></div>
 <div>PITCH DEVIATION • center is in tune</div></div>
@@ -131,56 +103,39 @@ footer{font-size:13px;color:#b3c6bf}
 <section>
 <label>Virtual foot controller</label>
 <div class="switches" id="keys"></div>
-<div class="row"><button id="boost">Boost</button><button id="morph">Morph</button><button id="wah">Wah</button><button id="tune">Tuner</button><button id="signal">Signal</button></div>
+<div class="row"><button id="boost">Boost</button><button id="wah">Wah</button><button id="tune">Tuner</button><button id="signal">Signal</button></div>
 </section>
-<footer>Select a rig and tap Morph to watch gain rise. Try Wah for a pedal sweep or Boost to lift Rig Out.</footer>
+<footer>Select a rig, switch Boost or Wah on, or open the Tuner.</footer>
 </main>
 <script>
-// Sample bank. Replace with validated profiles when available.
-const bank=[['Clean',18,[1]],['Clean+',28,[3]],['Crunch',41,[2]],['Crunch+',54,[2,3]],['Solo',68,[1,2,5]]];
+// Sample bank (sample data only). Each rig: [name, gain %, lit effect tiles].
+const bank=[['Clean',18,[7]],['Clean+',28,[1,7]],['Crunch',49,[2,6,7]],['Crunch+',63,[2,3,6,7]],['Lead',77,[1,2,5,6,7]]];
+const FX=['Wah Wah','Graphic<br>Equalizer','Kemper<br>Drive','Studio<br>Equalizer','Lead<br>Booster','Vintage<br>Chorus','Single<br>Delay','Legacy<br>Reverb'];
+const FXC=['#ff9a2e','#ffd60a','#ff4d4d','#ffd60a','#ff4d4d','#3d8bff','#3ddc6f','#3ddc6f'];
 const $=id=>document.getElementById(id);
-const initial=()=>({rig:1,morph:true,boost:false,wah:true,tune:false,signal:!matchMedia('(prefers-reduced-motion: reduce)').matches});
-let state=initial(),beat=0;
-// Gain in the demo is a relative change from the selected profile.
-let shownGain=0, ramp=0;
+const initial=()=>({rig:1,boost:false,wah:false,tune:false,signal:!matchMedia('(prefers-reduced-motion: reduce)').matches});
+let state=initial(),beat=0,gainTimer=0;
+// Gain shows a dash for about a second after a rig change, then jumps to the new value (as the app does).
 function drawGain(value){
- shownGain=value;
- $('gain').textContent=Math.round(value)+'%';
- $('bar').style.setProperty('--value',value+'%');
-}
-function morphGain(){
- cancelAnimationFrame(ramp);
- const start=performance.now(),from=shownGain,base=bank[state.rig][1];
- const target=base*(state.morph?1.20:1);
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){drawGain(target);return}
- function step(now){
-  const p=Math.max(0,Math.min(1,(now-start)/2400));
-  drawGain(from+(target-from)*p*p*(3-2*p));
-  if(p<1)ramp=requestAnimationFrame(step);
- }
- ramp=requestAnimationFrame(step);
+ const dash=value==null;
+ $('gain').textContent=dash?'\u2014':Math.round(value)+'%';
+ $('bar').style.setProperty('--value',dash?'0%':value+'%');
 }
 function loadRig(){
- cancelAnimationFrame(ramp);
- drawGain(bank[state.rig][1]);render();
- if(state.morph)morphGain();
+ clearTimeout(gainTimer);
+ drawGain(null);render();
+ const r=state.rig;
+ gainTimer=setTimeout(()=>{if(state.rig===r)drawGain(bank[r][1])},1000);
 }
 function tick(){
- const live=state.signal&&!state.tune;
- // One shared playing envelope, separate output response and boost.
- const env=.50+.28*Math.sin(beat*.49)+.15*Math.sin(beat*.97+.4)+.07*Math.sin(beat*.21);
- const stack=live?20+48*env:0;
- const output=live?29+57*env+(state.boost?11:0):0;
- $('stack').style.width=stack+'%';
- $('out').style.width=output+'%';
- const string=Math.floor(beat/18)%6, p=beat%18;
+  const string=Math.floor(beat/18)%6, p=beat%18;
  const cents=state.signal?((string%2?1:-1)*4.3*Math.exp(-p/7)+1.55*Math.sin(beat*.51)+.48*Math.sin(beat*1.3)):0;
  const side=!state.signal?-1:Math.abs(cents)<1.65?1:cents<0?0:2;
- const color=['#ff6262','#68f89b','#ffdc47'][side]||'#adb6ce';
+ const color=['#ff4d4d','#3ddc6f','#ff9a2e'][side]||'#adb6ce';const arrow=side===1?'#3ddc6f':'#ff9a2e';
  const status=['FLAT','IN TUNE','SHARP'][side]||'NO SIGNAL';
  const n=Math.min(4,Math.ceil(Math.abs(cents)/1.6));
  $('pitch').innerHTML=Array.from('›››››◆‹‹‹‹‹',(x,i)=>(side===1&&i===5||side===0&&i<5&&i>=5-n||side===2&&i>5&&i<=5+n)?x:'<span>'+x+'</span>').join('');
- $('pitch').style.color=$('verdict').style.color=color;
+ $('pitch').style.color=arrow;$('verdict').style.color=color;
  $('verdict').textContent=status;
  $('full').style.setProperty('--tint',color);
  $('note').textContent=state.signal?'EADGBE'[string]:'—';
@@ -195,7 +150,7 @@ function render(){
  $('slot').textContent=state.rig+1;
  $('full').hidden=!state.tune;
  $('name').textContent='JR '+rig.toUpperCase();
- $('flags').innerHTML=(state.morph?'<b><span>MORPH</span></b>':'')+(state.boost?'<b class="pulse"><span>BOOST</span><em>+3 dB</em></b>':'');
+ $('flags').innerHTML=state.boost?'<b class="pulse"><span>BOOST</span><em>+3.0 dB</em></b>':'';
  $('tune').textContent=state.tune?'Exit':'Tuner';
 
  $('rigs').innerHTML=bank.map(([title],i)=>{
@@ -207,19 +162,19 @@ function render(){
  $('wave').hidden=!state.wah;
  $('stage').setAttribute('aria-hidden',String(state.tune));
 
- const enabled=[...fx,state.boost?4:-1,state.wah?0:-1];
- $('fx').innerHTML=['Wah Wah','Graphic<br>Equalizer','Kemper<br>Drive','Graphic<br>Equalizer','Lead<br>Booster','Legacy<br>Reverb'].map((x,i)=>'<div '+(enabled.includes(i)?'class="active" style="--edge:'+['#ff9837','#ffdf00','#ff9933','#ffdf00','#ff9837','#70d9fa'][i]+'"':'')+'><b>'+x+'</b></div>').join('');
+ const enabled=[...fx,state.wah?0:-1];
+ $('fx').innerHTML=FX.map((x,i)=>'<div '+(enabled.includes(i)?'class="active" style="--edge:'+FXC[i]+'"':'')+'><b>'+x+'</b></div>').join('');
  const title=$('name');
  title.style.transform='scaleX('+Math.min(.89,.98*$('title').clientWidth/title.offsetWidth)+')';
- for(const id of ['boost','morph','wah','tune','signal'])$(id).setAttribute('aria-pressed',String(state[id]));
+ for(const id of ['boost','wah','tune','signal'])$(id).setAttribute('aria-pressed',String(state[id]));
  tick();
 }
 bank.forEach(([title],i)=>{
  const key=document.createElement('button');key.id='key'+i;key.innerHTML='<b>0'+(i+1)+'</b>'+title;
- key.onclick=()=>{state={...initial(),morph:false,wah:false,signal:state.signal,rig:i};loadRig()};
+ key.onclick=()=>{state={...initial(),signal:state.signal,rig:i};loadRig()};
  $('keys').appendChild(key);
 });
-for(const id of ['boost','morph','wah','tune','signal'])$(id).onclick=()=>{state[id]=!state[id];if(id==="morph")morphGain();if(id==="signal")beat=0;render()};
+for(const id of ['boost','wah','tune','signal'])$(id).onclick=()=>{state[id]=!state[id];if(id==="signal")beat=0;render()};
 $('reset').onclick=()=>{state=initial();beat=0;loadRig()};
 function clock(){$('clock').textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}
 clock();setInterval(clock,10000);
