@@ -3,6 +3,7 @@
 Static site for buflo.co, deployed as the Cloudflare Worker `bufloco-site` (static assets from `public/`). bufloco.com 301-redirects to buflo.co via a Cloudflare Redirect Rule.
 
 - `public/index.html`: Buf.Lo Co landing page
+- `public/shop/`: shop landing page for the TeePublic designs (buflo.co/shirts redirects here)
 - `public/90s-altmas/`: The West Ends' 90's Alt-Mas Bash 2026 event page
 - `public/90s-scream/`: 90's Scream 3 (Halloween 2026) event page
 - `public/family-calendar/`: home, privacy and terms pages required by Google sign-in for a private app. Keep the URLs stable and open without a login.
