@@ -50,20 +50,118 @@ dialog{width:min(96vw,900px);max-height:94vh;max-height:94dvh;padding:0;border:2
 .view{overflow:auto;height:min(92vw,66vh);overscroll-behavior:contain;cursor:zoom-in;-webkit-overflow-scrolling:touch}.view img{width:100%;height:100%;object-fit:contain;max-width:none;padding:2%}
 .view.big{cursor:zoom-out}.view.big img{width:250%;height:250%}
 .bar .btn{font-size:1.1rem;padding:.5rem 1rem}
+header.top{flex-direction:row;justify-content:space-between;padding-block:.6rem}header.top>a:not(.logo){align-self:center}header.top .logo img{width:clamp(9rem,22vw,14rem);margin:0}
+.scene{position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 35%,#2b4a86,#0e1a33 65%)}
+.skyline{position:absolute;left:0;bottom:0;width:100%;height:46%;opacity:.75}.skyline .back{fill:#1a2a4d}.skyline .front{fill:#233a66}.skyline .arch{fill:none;stroke:#233a66;stroke-width:3}.skyline .lit{fill:#f2b84b}.skyline .water{fill:#091227}.skyline .ripple{fill:#2b4a86}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.stagegrid{position:relative;z-index:1;display:grid;grid-template:"title show" auto "copy show" 1fr/1fr 1fr;column-gap:clamp(1rem,4vw,3.5rem);padding-block:clamp(1.5rem,4vw,3rem)}
+.stagegrid h1{grid-area:title;align-self:end;font-size:clamp(3rem,7.4vw,6rem);line-height:.92;margin:0 0 1.25rem;text-shadow:0 6px 30px #000a}
+.show{grid-area:show;text-align:center}.copy{grid-area:copy}.copy p{max-width:28rem;font-size:1.15rem;margin:0 0 1.5rem}
+.shirtbox{max-width:33rem;margin:auto;filter:drop-shadow(0 0 35px #7ea6ff66) drop-shadow(0 30px 30px #000a);transform:rotate(2.5deg)}
+.tee{aspect-ratio:1;padding:13% 21% 7%;clip-path:polygon(30% 0,40% 5%,50% 7%,60% 5%,70% 0,100% 14%,91% 36%,80% 31%,80% 100%,20% 100%,20% 31%,9% 36%,0 14%);transition:background-color .35s}
+.tee .zoom,.tee .zoom img{height:100%}.tee .zoom img{padding:0;aspect-ratio:auto;object-position:top;transition:opacity .3s}.tee .zoom img.out{opacity:0}
+.name{margin:.5rem 0 .75rem}.name span{opacity:.75;font-size:.9rem;margin-left:.5rem}
+.thumbs{display:flex;justify-content:center;gap:.4rem}.th{width:3.4rem;max-width:15%;aspect-ratio:1;padding:3px;border:2px solid transparent;cursor:pointer}.th img{width:100%;height:100%;object-fit:contain}.th[aria-pressed=true]{border-color:var(--cream)}
+#pause{font:400 .9rem Barlow,sans-serif;text-transform:none;box-shadow:none;text-decoration:underline;padding:.5rem}
+@media(max-width:48rem){.stagegrid{grid-template:"title" "show" "copy"/1fr;text-align:center}.copy p{margin-inline:auto}.actions{justify-content:center}.stagegrid h1{margin-bottom:.25rem}}
 </style>
 </head>
 <body>
-<header class="wrap"><a class="logo" href="/"><img src="logo.webp" alt="Buf.Lo Co" width="1200" height="422"></a><a href="https://www.teepublic.com/user/buf-lo-co" target="_blank" rel="noopener">TeePublic store</a></header>
+<header class="wrap top"><a class="logo" href="/"><img src="logo.webp" alt="Buf.Lo Co" width="1200" height="422"></a><a href="https://www.teepublic.com/user/buf-lo-co" target="_blank" rel="noopener">TeePublic store</a></header>
 <div class="stripes" aria-hidden="true"></div>
-<main class="wrap">
-<section class="hero">
-<div>
-<h1>Wear where you're from</h1>
-<p>Buffalo owned. Designed in the 716. Shirts for people who love this city, snow and all.</p>
-<div class="actions"><a class="btn" href="https://www.teepublic.com/t-shirt/97667346-snow-place-like-home-snow-globe?store_id=4601268" target="_blank" rel="noopener">Get Snow Place like Home</a><button class="btn ghost" id="shake" type="button">Shake the globe</button></div>
+<section class="scene" id="scene"><svg class="skyline" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1000 210" aria-hidden="true">
+      <!-- back layer: downtown fill buildings -->
+      <rect class="back" x="395" y="108" width="40" height="62"/>
+      <rect class="back" x="432" y="92" width="32" height="78"/>
+      <rect class="back" x="462" y="116" width="34" height="54"/>
+      <rect class="back" x="610" y="84" width="28" height="86"/>
+      <rect class="back" x="756" y="98" width="38" height="72"/>
+      <rect class="back" x="792" y="112" width="34" height="58"/>
+      <rect class="back" x="824" y="88" width="30" height="82"/>
+      <rect class="back" x="852" y="122" width="42" height="48"/>
+
+      <!-- breakwall + Buffalo Main Light -->
+      <rect class="front" x="0" y="162" width="110" height="8"/>
+      <polygon class="front" points="31,162 51,162 47,108 35,108"/>
+      <rect class="front" x="30" y="103" width="22" height="5"/>
+      <rect class="lit" x="35" y="90" width="12" height="13"/>
+      <polygon class="front" points="32,90 50,90 41,80"/>
+
+      <!-- grain elevators -->
+      <rect class="front" x="112" y="106" width="18" height="64"/>
+      <rect class="front" x="132" y="106" width="18" height="64"/>
+      <rect class="front" x="152" y="106" width="18" height="64"/>
+      <rect class="front" x="172" y="106" width="18" height="64"/>
+      <rect class="front" x="192" y="106" width="18" height="64"/>
+      <rect class="front" x="212" y="106" width="18" height="64"/>
+      <rect class="front" x="148" y="72" width="44" height="36"/>
+      <rect class="front" x="186" y="56" width="12" height="18"/>
+
+      <!-- Seneca One -->
+      <rect class="front" x="508" y="26" width="44" height="144"/>
+      <rect class="front" x="516" y="20" width="28" height="7"/>
+
+      <!-- Electric Tower -->
+      <rect class="front" x="572" y="96" width="34" height="74"/>
+      <rect class="front" x="577" y="74" width="24" height="23"/>
+      <rect class="front" x="582" y="60" width="14" height="15"/>
+      <rect class="lit" x="586" y="50" width="6" height="10"/>
+      <rect class="front" x="588" y="40" width="2" height="10"/>
+
+      <!-- City Hall -->
+      <rect class="front" x="628" y="102" width="88" height="68"/>
+      <rect class="front" x="652" y="54" width="40" height="49"/>
+      <rect class="front" x="657" y="42" width="30" height="13"/>
+      <polygon class="front" points="659,42 685,42 679,32 665,32"/>
+      <circle class="front" cx="672" cy="30" r="5"/>
+
+      <!-- Liberty Building with its two statues -->
+      <rect class="front" x="722" y="60" width="32" height="110"/>
+      <rect class="front" x="728" y="52" width="20" height="9"/>
+      <rect class="front" x="731" y="41" width="3" height="11"/><circle class="front" cx="732.5" cy="39.5" r="2"/><rect class="front" x="733" y="33" width="1.5" height="6"/>
+      <rect class="front" x="742" y="41" width="3" height="11"/><circle class="front" cx="743.5" cy="39.5" r="2"/><rect class="front" x="744" y="33" width="1.5" height="6"/>
+
+      <!-- KeyBank Center at Canalside -->
+      <path class="front" d="M432 170 V146 Q470 134 508 146 V170 Z"/>
+
+      <!-- Skyway -->
+      <polygon class="front" points="236,170 300,120 562,120 626,170 616,170 556,127 306,127 246,170"/>
+      <rect class="front" x="330" y="127" width="6" height="43"/>
+      <rect class="front" x="380" y="127" width="6" height="43"/>
+      <rect class="front" x="480" y="127" width="6" height="43"/>
+      <rect class="front" x="530" y="127" width="6" height="43"/>
+
+      <!-- Peace Bridge -->
+      <rect class="front" x="840" y="140" width="160" height="5"/>
+      <path class="arch" d="M846 170 Q868 132 890 170"/>
+      <path class="arch" d="M890 170 Q912 128 934 170"/>
+      <path class="arch" d="M934 170 Q956 132 978 170"/>
+      <path class="arch" d="M978 170 Q996 138 1014 170"/>
+
+      <!-- water -->
+      <rect class="water" x="0" y="170" width="1000" height="40"/>
+      <rect class="ripple" x="34" y="178" width="14" height="2"/>
+      <rect class="lit" x="38" y="184" width="6" height="2" opacity=".7"/>
+      <rect class="ripple" x="140" y="180" width="60" height="2"/>
+      <rect class="ripple" x="300" y="186" width="90" height="2"/>
+      <rect class="ripple" x="512" y="178" width="36" height="2"/>
+      <rect class="ripple" x="652" y="182" width="40" height="2"/>
+      <rect class="ripple" x="740" y="194" width="70" height="2"/>
+      <rect class="ripple" x="880" y="180" width="60" height="2"/>
+      <rect class="ripple" x="80" y="198" width="120" height="2"/>
+      <rect class="ripple" x="440" y="198" width="110" height="2"/>
+    </svg><canvas id="snow" aria-hidden="true"></canvas>
+<div class="wrap stagegrid">
+<h1>Wear where<br>you're from</h1>
+<div class="show" id="show">
+<div class="shirtbox"><div class="tee" id="tee" style="background:#36538b"><button type="button" class="zoom" id="pick" data-title="Snow Place like Home" data-href="https://www.teepublic.com/t-shirt/97667346-snow-place-like-home-snow-globe?store_id=4601268" data-shirt="#36538b" aria-label="Zoom in on Snow Place like Home"><img id="art" src="art/snow.webp" alt="Snow Place like Home shirt design"></button></div></div>
+<p class="name"><strong id="name">Snow Place like Home</strong> <span>Tap the shirt to zoom</span></p>
+<div class="thumbs"><button type="button" class="th" aria-label="Show Snow Place like Home" aria-pressed="true" data-art="snow" data-name="Snow Place like Home" data-shirt="#36538b" data-href="https://www.teepublic.com/t-shirt/97667346-snow-place-like-home-snow-globe?store_id=4601268" style="background:#36538b"><img src="art/snow.webp" alt=""></button><button type="button" class="th" aria-label="Show Legacy Built" aria-pressed="false" data-art="legacy" data-name="Legacy Built" data-shirt="#36538b" data-href="https://www.teepublic.com/t-shirt/97615972-legacy-built?store_id=4601268" style="background:#36538b"><img src="art/legacy.webp" alt=""></button><button type="button" class="th" aria-label="Show Bigfoot Is Hard to Spot" aria-pressed="false" data-art="bigfoot" data-name="Bigfoot Is Hard to Spot" data-shirt="#36538b" data-href="https://www.teepublic.com/t-shirt/97536186-bigfoot-is-hard-to-spot-buffalo-fans-are-not?store_id=4601268" style="background:#36538b"><img src="art/bigfoot.webp" alt=""></button><button type="button" class="th" aria-label="Show A Real Buffalo Hero" aria-pressed="false" data-art="hero" data-name="A Real Buffalo Hero" data-shirt="#36538b" data-href="https://www.teepublic.com/t-shirt/97537946-a-real-buffalo-hero?store_id=4601268" style="background:#36538b"><img src="art/hero.webp" alt=""></button><button type="button" class="th" aria-label="Show Mafia Roll Out" aria-pressed="false" data-art="mafia" data-name="Mafia Roll Out" data-shirt="#262c3a" data-href="https://www.teepublic.com/t-shirt/97666497-bills-mafia-rollout?store_id=4601268" style="background:#262c3a"><img src="art/mafia.webp" alt=""></button><button type="button" class="th" aria-label="Show Defending Our Home" aria-pressed="false" data-art="home" data-name="Defending Our Home" data-shirt="#36538b" data-href="https://www.teepublic.com/t-shirt/97666742-buffalo-bills-defending-our-home?store_id=4601268" style="background:#36538b"><img src="art/home.webp" alt=""></button></div>
 </div>
-<div class="globe" id="globe"><button type="button" class="zoom" data-href="https://www.teepublic.com/t-shirt/97667346-snow-place-like-home-snow-globe?store_id=4601268" data-title="Snow Place like Home" data-shirt="#36538b" aria-label="Zoom in on Snow Place like Home"><img src="art/snow.webp" alt="Snow Place like Home: a snow globe holding the Buffalo skyline" width="630" height="630"><i>Zoom</i></button><canvas aria-hidden="true"></canvas></div>
-</section>
+<div class="copy"><p>Buffalo owned. Designed in the 716. Shirts for people who love this city, snow and all.</p>
+<div class="actions"><a class="btn" id="buy" href="https://www.teepublic.com/t-shirt/97667346-snow-place-like-home-snow-globe?store_id=4601268" target="_blank" rel="noopener">Get this shirt</a><button class="btn ghost" id="shake" type="button">Shake up the snow</button><button class="btn ghost" id="pause" type="button">Pause slideshow</button></div></div>
+</div></section>
+<main class="wrap">
 <h2>Pick your Sunday shirt</h2>
 <ul><li><div class="card" style="--shirt:#36538b"><button type="button" class="zoom" data-href="https://www.teepublic.com/t-shirt/97615972-legacy-built?store_id=4601268" data-title="Legacy Built" aria-label="Zoom in on Legacy Built"><img src="art/legacy.webp" alt="Legacy Built shirt design" width="630" height="630" loading="lazy"><i>Zoom</i></button><h3>Legacy Built</h3><p>Three stadiums, one city that keeps showing up.</p><a href="https://www.teepublic.com/t-shirt/97615972-legacy-built?store_id=4601268" target="_blank" rel="noopener">Get the shirt</a></div></li><li><div class="card" style="--shirt:#36538b"><button type="button" class="zoom" data-href="https://www.teepublic.com/t-shirt/97536186-bigfoot-is-hard-to-spot-buffalo-fans-are-not?store_id=4601268" data-title="Bigfoot Is Hard to Spot" aria-label="Zoom in on Bigfoot Is Hard to Spot"><img src="art/bigfoot.webp" alt="Bigfoot Is Hard to Spot shirt design" width="630" height="630" loading="lazy"><i>Zoom</i></button><h3>Bigfoot Is Hard to Spot</h3><p>Buffalo fans are not.</p><a href="https://www.teepublic.com/t-shirt/97536186-bigfoot-is-hard-to-spot-buffalo-fans-are-not?store_id=4601268" target="_blank" rel="noopener">Get the shirt</a></div></li><li><div class="card" style="--shirt:#36538b"><button type="button" class="zoom" data-href="https://www.teepublic.com/t-shirt/97537946-a-real-buffalo-hero?store_id=4601268" data-title="A Real Buffalo Hero" aria-label="Zoom in on A Real Buffalo Hero"><img src="art/hero.webp" alt="A Real Buffalo Hero shirt design" width="630" height="630" loading="lazy"><i>Zoom</i></button><h3>A Real Buffalo Hero</h3><p>Full extension. Pylon or bust.</p><a href="https://www.teepublic.com/t-shirt/97537946-a-real-buffalo-hero?store_id=4601268" target="_blank" rel="noopener">Get the shirt</a></div></li><li><div class="card" style="--shirt:#262c3a"><button type="button" class="zoom" data-href="https://www.teepublic.com/t-shirt/97666497-bills-mafia-rollout?store_id=4601268" data-title="Mafia Roll Out" aria-label="Zoom in on Mafia Roll Out"><img src="art/mafia.webp" alt="Mafia Roll Out shirt design" width="630" height="630" loading="lazy"><i>Zoom</i></button><h3>Mafia Roll Out</h3><p>For Sundays when the whole crew transforms.</p><a href="https://www.teepublic.com/t-shirt/97666497-bills-mafia-rollout?store_id=4601268" target="_blank" rel="noopener">Get the shirt</a></div></li><li><div class="card" style="--shirt:#36538b"><button type="button" class="zoom" data-href="https://www.teepublic.com/t-shirt/97666742-buffalo-bills-defending-our-home?store_id=4601268" data-title="Defending Our Home" aria-label="Zoom in on Defending Our Home"><img src="art/home.webp" alt="Defending Our Home shirt design" width="630" height="630" loading="lazy"><i>Zoom</i></button><h3>Defending Our Home</h3><p>Explosions, a helicopter and zero chill.</p><a href="https://www.teepublic.com/t-shirt/97666742-buffalo-bills-defending-our-home?store_id=4601268" target="_blank" rel="noopener">Get the shirt</a></div></li></ul>
 <section class="close"><h2>Go Buffalo</h2><a class="btn" href="https://www.teepublic.com/user/buf-lo-co" target="_blank" rel="noopener">Shop all shirts</a></section>
@@ -72,20 +170,27 @@ dialog{width:min(96vw,900px);max-height:94vh;max-height:94dvh;padding:0;border:2
 <footer class="wrap"><span>&copy; 2026 Buf.Lo Co</span><span>Orders are printed and shipped by TeePublic.</span></footer>
 <script>
 (function(){
-var g=document.getElementById('globe'),c=g.querySelector('canvas'),x=c.getContext('2d'),f=[],run=0;
-function storm(){
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- c.width=g.clientWidth;c.height=g.clientHeight;
- f=[];for(var i=0;i<220;i++)f.push({x:Math.random()*c.width,y:-Math.random()*c.height,r:1+Math.random()*2.5,v:1.5+Math.random()*2.5,p:Math.random()*6});
- g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');
- if(!run){run=1;requestAnimationFrame(draw)}
-}
-function draw(){
- x.clearRect(0,0,c.width,c.height);x.fillStyle='#fff';var live=0;
- f.forEach(function(s){s.y+=s.v;s.x+=Math.sin(s.y/30+s.p)*.7;if(s.y<c.height){live++;x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()}});
- if(live)requestAnimationFrame(draw);else run=0;
-}
-document.getElementById('shake').onclick=storm;storm();
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $=function(i){return document.getElementById(i)},T=[].slice.call(document.querySelectorAll('.th')),cur=0,playing=!still,hold=false;
+function show(n){cur=n;var t=T[n],d=t.dataset,art=$('art');
+ T.forEach(function(o){o.setAttribute('aria-pressed',o===t)});art.classList.add('out');
+ setTimeout(function(){art.src='art/'+d.art+'.webp';art.alt=d.name+' shirt design';art.classList.remove('out')},still?0:250);
+ $('tee').style.background=d.shirt;$('name').textContent=d.name;$('buy').href=d.href;
+ var p=$('pick');p.dataset.title=d.name;p.dataset.href=d.href;p.dataset.shirt=d.shirt;p.setAttribute('aria-label','Zoom in on '+d.name)}
+function setPlay(v){playing=v;$('pause').textContent=v?'Pause slideshow':'Play slideshow'}
+T.forEach(function(t,n){t.onclick=function(){setPlay(false);show(n)}});
+$('pause').onclick=function(){setPlay(!playing)};setPlay(playing);
+var sh=$('show');sh.onpointerenter=function(e){if(e.pointerType==='mouse')hold=true};sh.onpointerleave=function(){hold=false};
+setInterval(function(){if(playing&&!hold&&!document.hidden&&!$('lb').open&&!sh.contains(document.activeElement))show((cur+1)%T.length)},3500);
+var c=$('snow'),g=$('scene'),x=c.getContext('2d'),f=[];
+function size(){c.width=g.clientWidth;c.height=g.clientHeight}
+function flake(y,fast){return{x:Math.random()*c.width,y:y,r:.8+Math.random()*2.4,v:fast?3+Math.random()*4:.4+Math.random()*1.1,p:Math.random()*6,once:fast}}
+function draw(){x.clearRect(0,0,c.width,c.height);x.fillStyle='#ffffffd0';
+ f=f.filter(function(s){s.y+=s.v;s.x+=Math.sin(s.y/40+s.p)*.5;if(s.y>c.height){if(s.once)return false;s.y=-4}x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill();return true});
+ requestAnimationFrame(draw)}
+size();addEventListener('resize',size);
+if(still){$('shake').hidden=true}else{for(var i=0;i<130;i++)f.push(flake(Math.random()*c.height));draw();
+ $('shake').onclick=function(){for(var i=0;i<350;i++)f.push(flake(-Math.random()*c.height,true))}}
 })();
 </script>
 <dialog id="lb" aria-labelledby="lbt"><div class="bar"><strong id="lbt"></strong><button class="btn ghost" type="button" id="lbx">Close</button></div><div class="view" id="view"><img id="lbi" alt=""></div><div class="bar"><span>Tap the design to zoom</span><a class="btn" id="lbg" target="_blank" rel="noopener">Get the shirt</a></div></dialog>
